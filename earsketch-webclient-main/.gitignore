@@ -1,0 +1,47 @@
+# Visual Studio
+.vs/
+.vscode/
+
+# IntelliJ IDEA & Fleet
+.idea/
+*.iml
+out/
+.fleet/
+
+# Zed
+/.zed
+
+# Web Client
+node_modules/*
+dist/
+
+# Binaries (non-text)
+*.zip
+*.wav
+*.reapeaks
+
+# OS generated files
+.DS_Store
+.Spotlight-V100
+.Trash/
+.Trashes/
+*.swp
+ehthumbs.db
+Thumbs.db
+Icon?
+*.icloud
+
+# Recommendation System Files
+EarSketchRecommendations/__pycache__/*
+EarSketchRecommendations/utils
+EarSketchRecommendations/*.txt
+EarSketchRecommendations/*.json
+
+# Test reports
+tests/vitest/reports/
+tests/cypress/report.xml
+tests/cypress/reports/
+tests/cypress/screenshots/
+tests/cypress/videos/
+tests/cypress/downloads/
+eslint_report.json

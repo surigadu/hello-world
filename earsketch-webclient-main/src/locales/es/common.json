@@ -1,0 +1,1171 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "contentManager.title": "Gestor de contenidos",
+    "contentManager.openTab": "Open {{name}} Tab",
+    "thing.collapse": "Collapse {{name}}",
+    "thing.expand": "Expand {{name}}",
+    "search": "Búsqueda",
+    "results": "Resultados",
+    "noResults": "No hay resultados",
+    "soundBrowser.title": "Sonidos",
+    "soundBrowser.title.collection": "Colección de Sonidos",
+    "soundBrowser.title.featuredArtist": "Artista Destacado/a",
+    "soundBrowser.title.recommendations": "Recomendaciones",
+    "soundBrowser.button.addSound": "Añadir sonido",
+    "soundBrowser.button.showOnlyStars": "Sólo muestra",
+    "soundBrowser.button.showOnlyStarsDescriptive": "Show only favorites",
+    "soundBrowser.button.backToTop": "Back To Top",
+    "filter": "Filtro",
+    "startQuickTour": "Empezar tutorial rápido",
+    "switchThemeLight": "Switch to dark color theme",
+    "switchThemeDark": "Switch to light color theme",
+    "reportError": "Reportar error",
+    "whatsNew": "What's New",
+    "leave": "Salir",
+    "soundBrowser.expandSoundFolder": "Expand sound folder {{folder}}",
+    "soundBrowser.expandFilters": "Expand sound browser filter button panel",
+    "soundBrowser.collapseFilters": "Collapse sound browser filter button panel",
+    "soundBrowser.clearFilters": "Clear filters",
+    "soundBrowser.filterDropdown.artists": "Artistas",
+    "soundBrowser.filterDropdown.genres": "Géneros",
+    "soundBrowser.filterDropdown.instruments": "Instrumentos",
+    "soundBrowser.filterDropdown.keys": "Keys",
+    "soundBrowser.clip.tooltip.file": "Archivo",
+    "soundBrowser.clip.tooltip.folder": "Carpeta",
+    "soundBrowser.clip.tooltip.artist": "Artista",
+    "soundBrowser.clip.tooltip.genre": "Género",
+    "soundBrowser.clip.tooltip.instrument": "Instrumento",
+    "soundBrowser.clip.tooltip.originalTempo": "Tempo original",
+    "soundBrowser.clip.tooltip.year": "Año",
+    "soundBrowser.clip.tooltip.previewSound": "Escuchar el sonido",
+    "soundBrowser.clip.tooltip.markFavorite": "Marcar como favorito",
+    "soundBrowser.clip.tooltip.paste": "Pegar al editor",
+    "soundBrowser.clip.tooltip.key": "Key Signature",
+    "scriptBrowser.filterDropdown.clearFilter": "Clear Filter by {{filterName}}",
+    "scriptBrowser.filterDropdown.owner": "Dueño",
+    "scriptBrowser.filterDropdown.fileType": "Tipo de archivo",
+    "scriptBrowser.filterDropdown.filterBy": "Filter By {{filter}}",
+    "scriptBrowser.filterDropdown.filterByFile": "Filter By File Type",
+    "scriptBrowser.filterDropdown.filterByOwner": "Filter By Owner",
+    "scriptBrowser.filterDropdown.sortBy": "Clasificar por",
+    "scriptBrowser.filterDropdown.sortByName": "Sort By {{filtername}}",
+    "scriptBrowser.showDeleted": "Mostrar scripts borrados",
+    "scriptBrowser.deletedscripts": "Scripts borrados",
+    "scriptBrowser.openInEditor": "Open {{name}} in Code Editor",
+    "scriptBrowser.restore": "Restaurar",
+    "scriptBrowser.options.close": "Close Script Options",
+    "scriptBrowser.collab.sharedWith": "Shared with {{collaborators}}",
+    "scriptBrowser.shared.sharedBy": "Shared by {{username}}",
+    "script.options.copy": "Create Copy of {{scriptname}}",
+    "keepUnsavedTabs": "Mantener abiertas pestañas no guardadas",
+    "discardChanges": "Discard changes",
+    "script": "Script",
+    "version": "Versión",
+    "numSounds": "{{count}} sound",
+    "numSounds_plural": "{{count}} sounds",
+    "script_plural": "Scripts",
+    "scriptBrowser.myScripts": "Mis scripts",
+    "scriptBrowser.sharedScripts": "Scripts compartidos",
+    "daw.title": "Estación de Audio Digital",
+    "daw.shortTitle": "EAD",
+    "daw.effect": "Efecto",
+    "daw.effect_plural": "Efectos",
+    "daw.tooltip.reset": "Reiniciar",
+    "daw.tooltip.play": "Play",
+    "daw.tooltip.loopProject": "Proyecto con ciclos",
+    "daw.tooltip.pause": "Pausar",
+    "daw.tooltip.autoScroll": "Usar el scroll automático para seguir la reproducción de sonido",
+    "daw.tooltip.toggleMetronome": "Abrir/cerrar el metrónomo",
+    "daw.tooltip.toggleVolume": "Subir/bajar el volumen",
+    "daw.tooltip.solo": "Solo",
+    "daw.tooltip.mute": "Silenciar",
+    "daw.tooltip.muteTrack": "Mute track {{name}}",
+    "daw.tooltip.unmuteTrack": "Unmute track {{name}}",
+    "daw.tooltip.soloTrack": "Solo track {{name}}",
+    "daw.tooltip.unsoloTrack": "Solo off for track {{name}}",
+    "daw.abbreviation.solo": "S",
+    "daw.abbreviation.mute": "M",
+    "daw.tooltip.toggleEffects": "Aplicar/quitar todos los efectos",
+    "daw.bypass": "Bypass",
+    "daw.needsSync": "Run the script to sync the DAW",
+    "newScript": "Nuevo script",
+    "editor.title": "Editor de código",
+    "editor.blocksMode": "Modo de bloque",
+    "editor.autocomplete": "Autocompletar",
+    "editor.playArrows": "Playback Arrows",
+    "editor.blocksMode.tooltip-enable": "Enable blocks mode",
+    "editor.autocomplete.tooltip-enable": "Enable autocomplete",
+    "editor.blocksMode.tooltip-disable": "Disable blocks mode",
+    "editor.autocomplete.tooltip-disable": "Disable autocomplete",
+    "editor.run": "Ejecutar",
+    "editor.undoEdit": "Undo Code Edit",
+    "editor.redoEdit": "Redo Code Edit",
+    "editor.noScriptsLoaded": "No tienes ningún script cargado.",
+    "editor.clickHereCreateScript": "¡Haz clic aquí para crear un nuevo script!",
+    "editor.mode": "Actualmente estás en el modo <span class=\"empty-script-lang\">{{scriptlang}}</span>.",
+    "editor.ifYouWant": "Si quieres cambiar al modo <span class=\"empty-script-lang\">{{otherScriptLang}}</span>, <br /> por favor, abre un script con <span class=\"empty-script-lang\">{{otherScriptExt}}</span> o crea uno nuevo <br /> y selecciona <span class=\"empty-script-lang\">{{otherScriptLang}}</span> como lenguaje del script.",
+    "editor.stepCount": "{{count}} paso",
+    "editor.stepCount_plural": "{{count}} pasos",
+    "tabs.otherTabs": "Otras pestañas",
+    "tabs.closeAll": "Cerrar todas",
+    "footer.teachers": "Instructores",
+    "footer.help": "Ayuda / Contactar",
+    "thing.open": "Abrir",
+    "thing.close": "Cerrar",
+    "script.copy": "Crear copia",
+    "script.rename": "Renombrar",
+    "script.download": "Descargar",
+    "script.print": "Imprimir",
+    "script.share": "Compartir",
+    "script.submitCompetition": "Enviar al concurso",
+    "script.submitCompetitionrDescriptive": "Submit {{name}} to Competition",
+    "script.history": "Historial",
+    "script.historyDescriptive": "Show {{name}} History",
+    "script.codeIndicator": "Indicador de código",
+    "script.codeIndicatorDescriptive": "Code Indicator for {{name}}",
+    "script.import": "Importar",
+    "script.delete": "Borrar",
+    "sharedScript.noDescription": "Este script no tiene una descripción.",
+    "sharedScript.originalAuthor": "Autor original",
+    "sharedScript.collaborators": "Colaboradores",
+    "sharedScript.license": "Información de licencia",
+    "sharedScript.viewOnlyLink": "Enlace de script de sólo lectura",
+    "lastModified": "Última vez que se modificó",
+    "ok": "OK",
+    "confirm": "Confirma",
+    "default": "Valor predeterminado",
+    "importToEdit": "Importar para editar",
+    "notifications.title": "Notificaciones",
+    "notifications.pinned": "Notificaciones ancladas",
+    "notifications.other": "Otras notificaciones",
+    "notifications.viewAll": "Ver todas",
+    "notifications.markAllRead": "Marcar todos como leídos",
+    "forgotPassword.title": "¿Olvidaste tu contraseña?",
+    "forgotPassword.prompt": "Por favor, introduce el correo electrónico asociado a tu cuenta.",
+    "forgotPassword.submit": "Recuperar",
+    "forgotPassword.email": "Correo electrónico",
+    "createResetAccount": "Crear / Reiniciar cuenta",
+    "accountCreator.prompt": "Crear una cuenta",
+    "accountCreator.success": "¡Cuenta creada!",
+    "accountCreator.submit": "Crear cuenta",
+    "formfieldPlaceholder.username": "Nombre de usuario",
+    "formfieldPlaceholder.password": "Contraseña",
+    "formfieldPlaceholder.confirmPassword": "Confirma contraseña",
+    "formFieldPlaceholder.email": "Dirección de correo electrónico",
+    "formFieldPlaceholder.emailOptional": "Dirección de correo electrónico (opcional)",
+    "formFieldPlaceholder.emailOptional.usedFor": "We only use this if you forget your password",
+    "formFieldPlaceholder.firstName": "Primer nombre",
+    "formFieldPlaceholder.lastName": "Apellido",
+    "formFieldPlaceholder.currentPassword": "Verifica tu contraseña actual",
+    "formFieldPlaceholder.newPassword": "Nueva contraseña",
+    "formFieldPlaceholder.confirmNewPassword": "Confirma tu nueva contraseña",
+    "cancel": "Cancelar",
+    "update": "Actualizar",
+    "save": "Guardar",
+    "saveAndSend": "Guardar y enviar",
+    "upload": "Cargar",
+    "editProfile": "Editar perfil",
+    "registerAccount": "Registrar una nueva cuenta",
+    "logout": "Salir",
+    "notifications.none": "No hay ningunas notificaciones.",
+    "notifications.doNotDisturbEnabled": "Notification Pop-ups: OFF",
+    "notifications.doNotDisturbDisabled": "Notification Pop-ups: ON",
+    "notifications.switchDoNotDisturbOff": "Enable Notification Pop-ups",
+    "notifications.switchDoNotDisturbOn": "Disable Notifications Pop-ups",
+    "profileEditor.prompt": "Editar perfil de {{username}}",
+    "profileEditor.error": "Hubo un error al actualizar el perfil de usuario.",
+    "profileEditor.success": "¡Tu perfil se ha actualizado!",
+    "changePassword.prompt": "Cambiar contraseña",
+    "changePassword.success": "¡La contraseña ha sido cambiada exitosamente!",
+    "download.multiTrack": "Multipista",
+    "scriptHistory.running": "Ejecutando versión del script...",
+    "scriptHistory.versionSuccess": "Esta versión se ejecutó exitosamente.",
+    "scriptHistory.versionError": "Hubo un error en esta versión.",
+    "scriptHistory.restore": "Restaurar versión",
+    "scriptHistory.title": "Historial de versiones de {{scriptName}}",
+    "scriptHistory.heading": "Historial de versiones",
+    "scriptHistory.diff": "Diferencia con versión anterior",
+    "scriptHistory.activeCollab": "Colaboradores activos",
+    "scriptHistory.onlyMyScripts": "Para revertir un script, hay que usar $t(scriptBrowser.myScripts)",
+    "scriptHistory.fetching": "Consiguiendo historial del script...",
+    "renameScript.title": "Renombrar script",
+    "renameScript.prompt": "Escribe el nuevo nombre de este script:",
+    "rename.submit": "Renombrar",
+    "renameScript.appendSuffix": "Añadir sufijo",
+    "renameScript.alreadyExists": "Un script llamado {{scriptName}} ya existe en tu espacio de trabajo.`",
+    "renameSound.title": "Renombrar sonido",
+    "renameSound.prompt": "Escribe el nuevo nombre de tu sonido:",
+    "create": "Crear",
+    "scriptCreator.title": "Crear un nuevo script",
+    "scriptCreator.scriptName": "Nombre del script",
+    "scriptCreator.scriptName.subtext": "¿Qué nombre quisieras poner a tu script?",
+    "scriptCreator.scriptLang": "Lenguaje del script",
+    "scriptCreator.scriptLang.subtext": "¿Qué lenguaje de programación estás usando?",
+    "scriptAnalysis.title": "Indicador de conceptos de código para {{scriptName}}",
+    "scriptAnalysis.category.loops": "Ciclos",
+    "scriptAnalysis.category.conditionals": "Condicionales",
+    "scriptAnalysis.category.conditionalsWithBool": "Condicionales con booleanos",
+    "scriptAnalysis.category.lists": "Listas",
+    "scriptAnalysis.category.listStringOps": "Operaciones de listas y cadenas",
+    "scriptAnalysis.category.userFunctions": "Funciones definidas por usuarios",
+    "category": "Categoría",
+    "count": "Conteo",
+    "total": "Total",
+    "exit": "Salir",
+    "more": "Más",
+    "scriptShare.title": "Compartir \"{{scriptName}}\"",
+    "scriptShare.tab.viewonly.downloadShortcutFile": "Download URL Shortcut File",
+    "scriptShare.tab.viewonly.title": "Permitir que otros vean",
+    "scriptShare.tab.viewonly.linkTitle": "Enlace no editable para compartir",
+    "scriptShare.tab.viewonly.shareCurrent": "Compartir versión actual",
+    "scriptShare.tab.viewonly.shareFuture": "Compartir futuros cambios",
+    "scriptShare.tab.viewonly.otherUsers": "Enviar script no editable a otros usuarios",
+    "scriptShare.tab.viewonly.usersPlaceholder": "Escribe las identificaciones de ususarios, separadas por un espacio.",
+    "scriptShare.tab.collab.title": "Permitir que otros editen",
+    "scriptShare.tab.collab.addRemove": "Agregar o remover colaboradores",
+    "scriptShare.tab.embed.title": "Compartir un script incrustado",
+    "scriptShare.tab.embed.linkTitle": "Código IFrame que se puede incrustar",
+    "scriptShare.tab.embed.showCode": "Mostrar código:",
+    "scriptShare.tab.embed.showDAW": "Mostrar EAD:",
+    "scriptShare.copyClipboard": "Copiar al portapapeles",
+    "soundUploader.title": "Añadir un nuevo sonido",
+    "soundUploader.title.upload": "Cargar sonido",
+    "soundUploader.title.record": "Grabación rápida",
+    "soundUploader.file.prompt": "Seleccionar un archivo...",
+    "soundUploader.constantRequired": "Nombre de la constante (obligatorio)",
+    "soundUploader.tempoOptional": "Tempo (opcional)",
+    "soundUploader.constantPlaceholder.synth": "e.g. MYSYNTH_01",
+    "soundUploader.constantPlaceholder.recording": "e.g. MYRECORDING_01",
+    "soundUploader.constantPlaceholder.sound": "e.g. MYSOUND_01",
+    "soundUploader.record.measures.title": "Control de compases",
+    "soundUploader.record.measures.metronomeClick": "Haz clic mientras grabas",
+    "soundUploader.record.measures.tempo": "Tempo (pulsaciones por minuto)",
+    "soundUploader.record.measures.countoff": "Compases por nada",
+    "soundUploader.record.measures.toRecord": "Compases para grabar",
+    "soundUploader.record.prompt": "Grabar sonido",
+    "soundUploader.record.getReady": "¡Prepárate!",
+    "metronome": "Metrónomo",
+    "clear": "Eliminar",
+    "soundUploader.record.mic.waiting": "Esperando acceso al micrófono...",
+    "soundUploader.record.mic.reenable": "Habilita el micrófono y haz clic aquí para intentarlo de nuevo.",
+    "soundUploader.record.firefoxMacError": "Sorry, recording in EarSketch currently does not work in Firefox on Mac. Please use Chrome or Safari.",
+    "soundUploader.freesound.description": "es una base de datos en línea de miles de clips de audio gratuitos. Incluye de todo, desde música hasta grabaciones de campo, todo bajo licencias de Creative Commons. Puedes buscar clips en Freesound y guardarlos a continuación en EarSketch.",
+    "soundUploader.freesound.searching": "Buscando Freesound...",
+    "soundUploader.freesound.uploadedBy": "Cargado por el/la usuario/a de Freesound {{userName}}",
+    "formattedTime.justNow": "ahora mismo",
+    "formattedTime.recently": "recientemente",
+    "formattedTime.minutesAgo": "hace 1 minuto",
+    "formattedTime.minutesAgo_plural": "hace {{count}} minutos",
+    "formattedTime.hoursAgo": "hace 1 hora",
+    "formattedTime.hoursAgo_plural": "hace {{count}} horas",
+    "formattedTime.daysAgo": "ayer",
+    "formattedTime.daysAgo_plural": "hace {{count}} días",
+    "formattedTime.weeksAgo": "la semana pasada",
+    "formattedTime.weeksAgo_plural": "hace {{count}} semanas",
+    "formattedTime.monthsAgo": "el mes pasado",
+    "formattedTime.monthsAgo_plural": "hace {{count}} meses",
+    "formattedTime.yearsAgo": "el año pasado",
+    "formattedTime.yearsAgo_plural": "hace {{count}} años",
+    "curriculum.title": "Currículo",
+    "curriculum.switchScriptLanguage": "Cambiar lenguaje de script",
+    "curriculum.showTOC": "Mostrar tabla de contenido",
+    "curriculum.toc": "Tabla de contenido",
+    "curriculum.open": "Open Curriculum",
+    "curriculum.close": "Close Curriculum",
+    "curriculum.previousPage": "Página previa",
+    "curriculum.nextPage": "Siguiente página",
+    "curriculum.copyURL": "Copiar URL del currículo",
+    "curriculum.expandUnitDescriptive": "Expand Unit: {{title}}",
+    "curriculum.collapseUnit": "Collapse Unit",
+    "curriculum.expandUnit": "Expand Unit",
+    "curriculum.collapseUnitDescriptive": "Collapse Unit: {{title}}",
+    "curriculum.expandChapterDescriptive": "Expand Chapter: {{title}}",
+    "curriculum.collapseChapterDescriptive": "Collapse Chapter: {{title}}",
+    "curriculum.expandChapter": "Expand Chapter",
+    "curriculum.collapseChapter": "Collapse Chapter",
+    "curriculum.openSection": "Open Section: {{section}}: ",
+    "curriculum.closeSection": "Close Section: {{section}}: ",
+    "shortcuts.run": "Ejecutar script",
+    "shortcuts.save": "Guardar script",
+    "shortcuts.undo": "Deshacer",
+    "shortcuts.redo": "Rehacer",
+    "shortcuts.comment": "Hacer comentario de código",
+    "shortcuts.autocomplete": "Autocompletar",
+    "shortcuts.zoomHorizontal": "Ampliar (horizontalmente)",
+    "shortcuts.zoomVertical": "Ampliar (verticalmente)",
+    "shortcuts.escapeEditor": "Escape editor focus",
+    "hardware.ctrl": "Ctrl",
+    "hardware.cmd": "Cmd",
+    "hardware.shift": "Shift",
+    "hardware.alt": "Alt",
+    "hardware.option": "Opción",
+    "hardware.enter": "Enter",
+    "hardware.space": "Barra espaciadora",
+    "hardware.wheel": "Rueda de mouse",
+    "hardware.esc": "Esc",
+    "hardware.tab": "Tab",
+    "errorReport.header": "Report an error"
+  },
+  "ariaDescriptors": {
+    "api.closeFunctionDetails": "Close {{functionName}} function details",
+    "api.openFunctionDetails": "Open {{functionName}} function details",
+    "contentManager.close": "Close Content Manager",
+    "contentManager.scriptName": "Nombre del script",
+    "curriculum.switchScriptLanguage": "Switch script language to {{language}}",
+    "daw.horizontalScroll": "Horizontal scroll",
+    "daw.horizontalZoomIn": "Horizontal zoom in",
+    "daw.horizontalZoomOut": "Horizontal zoom out",
+    "daw.verticalScroll": "Vertical scroll",
+    "daw.verticalZoomIn": "Vertical zoom in",
+    "daw.verticalZoomOut": "Vertical zoom out",
+    "editor.redoEditDisabled": "Redo edit disabled",
+    "editor.undoEditDisabled": "Undo edit disabled",
+    "editor.settings": "Editor Settings",
+    "general.openPanel": "Open {{panelName}}",
+    "general.selected": "Selected",
+    "general.notSelected": "Not selected",
+    "header.fontSize": "Select Font Size",
+    "header.selectLanguage": "Select Language",
+    "header.settings": "Settings and Additional Options",
+    "header.shortcuts": "Show/Hide Keyboard Shortcuts",
+    "header.toggleNotifications": "Show/Hide Notifications",
+    "header.unreadNotifications": "You have {{numUnread}} unread notifications",
+    "scriptBrowser.close": "Close {{scriptname}}",
+    "scriptBrowser.delete": "Delete {{scriptname}}",
+    "scriptBrowser.download": "Download {{scriptname}}",
+    "scriptBrowser.import": "Import {{scriptname}}",
+    "scriptBrowser.open": "Open {{scriptname}}",
+    "scriptBrowser.options": "Script Options for {{scriptname}}",
+    "scriptBrowser.print": "Print {{scriptname}}",
+    "scriptBrowser.rename": "Rename {{scriptname}}",
+    "scriptBrowser.restore": "Restore {{scriptname}}",
+    "scriptBrowser.share": "Share {{scriptname}}",
+    "sounds.clearFilter": "Clear sound browser search and filters",
+    "sounds.paste": "Paste {{name}} to the code editor",
+    "sounds.preview": "Preview sound {{name}}",
+    "skipLink.contentManager": "Skip to Content Manager",
+    "skipLink.curriculum": "Skip to Curriculum",
+    "skipLink.daw": "Skip to Digital Audio Workstation",
+    "skipLink.editor": "Skip to Code Editor",
+    "skipLink.navigation": "Skip to Navigation",
+    "sounds.artistFilter": "Select one or more artists to filter by",
+    "sounds.genreFilter": "Select one or more genres to filter by",
+    "sounds.instrumentFilter": "Select one or more instruments to filter by",
+    "sounds.keyFilter": "Select one or more key signatures to filter by"
+  },
+  "bubble": {
+    "userLanguage": "Idioma",
+    "script.name": "tutorial_rápido",
+    "selectLanguage": "Select programming language",
+    "defaultProgrammingLanguage": "Lenguaje de programación predeterminado",
+    "dialogTitle": "Quick tour page {{page}} out of {{total}}",
+    "screenreaderIntro": "Please note, all 9 steps of the EarSketch tour are listed below in an unordered list. Select the \"$t(bubble:buttons.close)\" button when you are ready to use EarSketch.",
+    "screenreaderCloseTour": "Please note: In order to close the tour at any point, select the \"$t(bubble:buttons.close)\" button.",
+    "buttons": {
+      "skip": "Saltar",
+      "skipTour": "Saltar tutorial",
+      "start": "Iniciar",
+      "close": "Cerrar",
+      "next": "Siguiente"
+    },
+    "header": {
+      "start": "Bienvenidos a EarSketch",
+      "codeEditor": "1/8 Explora el editor de código",
+      "runCode": "2/8 Ejecuta tu código",
+      "previewMusic": "3/8 Escucha preliminarmente tu música",
+      "playMusic": "4/8 Pon tu música",
+      "exploreCode": "5/8 Explora tu código",
+      "addSounds": "6/8 Añade sonidos a tu código",
+      "saveCode": "7/8 Guarda tu código",
+      "readCurriculum": "8/8 Lee el currículo",
+      "end": "Fin"
+    },
+    "body": {
+      "start": "¿Estás listo/a para empezar a programar y componer? Si es la primera vez que lo haces, haz clic en <span class=\"border-2 border-black rounded-full px-2 bg-black text-white font-thin\">Iniciar</span> abajo para un breve tutorial de la interfaz de EarSketch. Si tienes experiencia usándola, haz clic en <span class=\"border-2 border-black rounded-full px-2 font-normal\">Saltar</span> para empezar a programar.<br><br>EarSketch es de uso gratuito según los términos de nuestro <a href=\"https://earsketch.gatech.edu/landing/#/license\" target=\"_blank\" rel=\"noreferrer\">acuerdo de licencia.</a><br><br>El lenguaje de programación predeterminado para este tutorial es Python, haz clic abajo para cambiarlo a JavaScript.",
+      "codeEditor": "El editor de código es el espacio de trabajo donde compones tu música. Es un editor de texto con líneas numeradas.",
+      "runCode": "Ejecuta tu código y míralo mientras se convierte en música. Haz clic en el botón<span class=\"font-black text-green-600 text-2xl\"><i class=\"align-middle icon icon-arrow-right22\"></i>EJECUTAR</span> y observa el código en la Estación de Audio Digital ubicada encima del editor de código.",
+      "previewMusic": "La Estación de Audio Digital (EAD) es una visualización cronológica de tu código que muestra el tiempo en segundos y compases. Debajo de esta sequencia cronológica, se colocan en pistas los clips de audio añadidos a tu canción.",
+      "playMusic": "Los botones en el parte superior derecha de la EAD te permitirán que controles cómo escuchar tu música. Puedes poner tu canción al hacer clic en el triangulo verde <span class=\"align-middle icon icon-play4 text-green-600 text-2xl\"></span>.",
+      "exploreCode": "En el lado izquierdo de la pantalla está el área del navegador. Haz clic en el botón de abrir y cerrar en la parte de arriba para abrir / cerrar. Hay varios tipos de navegadores. Exploraremos sus funciones en los siguientes pasos.",
+      "addSounds": "El primer navegador es <span class=\"text-yellow-500 text-3xl align-middle icon icon-headphones\"></span> SONIDOS. Desplázate y haz clic en las carpetas para descubrir más de 4.000 clips de audio para usar en tu música, compuestos por artistas de grabaciones populares.",
+      "saveCode": "Tu código se guarda automáticamente en <span class=\"text-yellow-500 text-3xl align-middle icon icon-embed2\"></span> SCRIPTS. Puedes hacer una búsqueda de scripts por fecha, lenguaje de programación y propietario.",
+      "readCurriculum": "En el lado derecho está el cuadro del currículo. Usa el botón abrir/cerrar para ver el currículo y la barra de Bienvenida para navegar por el contenido.",
+      "end": "¡Felicidades! Has completado el tutorial. Estás listo/a para empezar a componer música. Haz clic en <span class=\"align-middle icon icon-plus2\"></span> para abrir un nuevo script y empezar a programar."
+    }
+  },
+  "messages": {
+    "confirm": {
+      "deletescript": "Scripts borrados desaparecen de la lista de los Scripts y se pueden restaurar desde \"Scripts borrados\".",
+      "deleteSharedScript": "¿Estás seguro que quieres borrar el script compartido \"{{scriptName}}\"?",
+      "deleteSound": "Do you really want to delete sound {{soundName}}",
+      "leaveCollaboration": "¿Quieres salir de la colaboración \"{{scriptName}}\"?"
+    },
+    "interpreter": {
+      "runSuccess": "¡El script se ejecutó exitosamente! Haz clic en el botón de play para escuchar tu música.",
+      "runFailed": "Hay un error o más en tu script. Mira la consola para más detalles.",
+      "noimport": "no está definido. Tal vez falta \"from earsketch import *\"."
+    },
+    "dawservice": {
+      "effecttrackwarning": "Añadir una pista del efecto antes de crear la pista de audio"
+    },
+    "esaudio": {
+      "stringindex": "El índice de la cadena de tiempos está fuera de los límites",
+      "nonlistRangeError": "las cadenas de tiempos sólo pueden contener 0, + o -",
+      "tempoRange": "El tempo tiene que ser entre 45 ppm y 220 ppm",
+      "analysisTimeTooShort": "El periodo de tiempo de análisis (ultimoMomento - momentoInicial) es demasido pequeño"
+    },
+    "user": {
+      "scriptcloud": "El script se guardó exitosamente en la nube.",
+      "allscriptscloud": "Todos los scripts no guardados se han guardado exitosamente en la nube.",
+      "badsharelink": "Hubo un error al abrir un script. El enlace compartido en la URL puede ser incorrecto.",
+      "scriptcopied": "El script se copió exitosamente.",
+      "emailConflict": "El perfil de usuario no se actualizó. Por favor, asegúrate de que se haya usado esta dirección de correo electrónico en otras cuentas de EarSketch. (Una pista: Si no reconoces los detalles de la cuenta de usuario, intenta salir de la sesión y escoge Reiniciar la cuenta -> opción ¿Olvidaste tu contraseña?. Esto permite que recuperes la cuenta vinculada a la dirección de correo electrónico."
+    },
+    "download": {
+      "script": "Guardar tu código en un achivo de texto en tu computadora.",
+      "wav": "Guardar tu canción en un archivo de audio WAV (usa más espacio de disco y tiene mejor calidad de audio).",
+      "mp3": "Guarda tu canción en un archivo MP3 (usa menos espacio de disco y tiene peor calidad de audio).",
+      "multitrack": "Guardar cada pista de tu canción en un archivo WAV diferente (para importarlas a un programa de estación de audio digital como GarageBand, Logic, Pro Tools, Reaper, FruityLoops, Cubase, Audition o Live).",
+      "compileerror": "No se pudo compilar el script exitosamente.",
+      "emptyerror": "¡La canción está vacía!",
+      "rendererror": "Hubo un problema produciendo una imagen con el script."
+    },
+    "changepassword": {
+      "pwdauth": "La contraseña antigua es incorrecta. No se pudo cambiar la contraseña.",
+      "pwdfail": "La confirmación de tu contraseña no coincide con tu contraseña.",
+      "pwdlength": "Tu contraseña es demasiado corta. Las contraseñas deben tener al menos 5 caracteres.",
+      "commerror": "Error de comunicación...",
+      "commerror2": "Error de comunicación..."
+    },
+    "downloadprotecteddata": {
+      "nopassword": "Por favor, introduce tu contraseña.",
+      "servertimeout": "Ocurrió algún problema de nuestra parte. Por favor, inténtalo otra vez.",
+      "unexpectederror": "Ocurrió un error inesperado. Por favor, inténtalo de nuevo o reporta el error desde el menú de las opciones."
+    },
+    "forgotpassword": {
+      "fail": "La dirección de correo electrónico que proporcionaste no es válida o no está asociada con ninguna cuenta de EarSketch.",
+      "success": "Por favor, busca en tu correo electrónico un mensaje de EarSketch explicándote cómo restablecer tu contraseña."
+    },
+    "uploadcontroller": {
+      "freesoundSelection": "Por favor, selecciona un sonido del los resultados de búsqueda de Freesound...",
+      "userAuth": "Usuario no autenticado...",
+      "wavsel": "Por favor, selecciona un archivo de audio válido...",
+      "invalidfile": "no es un archivo de audio válido...",
+      "undefinedconstant": "Indefinido no es una constante válida...",
+      "alreadyused": "ya se usa como constante",
+      "invalidconstant": "no es una constante válida...",
+      "tempointeger": "El tempo tiene que ser un número positivo...",
+      "bigsize": "Lo siento, el archivo de audio no puede durar más de 30 segundos.",
+      "timeout": "Error de retardo de comunicación al cargar el sonido...",
+      "uploadsuccess": "Éxito cargando sonido personalizado",
+      "commerror": "Error de comunicación al cargar el sonido...",
+      "commerror2": "Error de comunicación al cargar el sonido...",
+      "chrome_mic_noaccess": "Has bloqueado acceso a tu micrófono. Para habilitar la grabación, haz clic en el icono \"i\" en la barra de direcciones de tu navegador y selecciona 'Permitir' a lado de 'Micrófono'. Luego inténtalo de nuevo.",
+      "ff_mic_noaccess": "Has bloqueado acceso a tu micrófono. Para habilitar la grabación, haz clic en el icono del micrófono en la barra de direcciones de tu navegador para compartir tu micrófono con EarSketch. Luego inténtalo de nuevo.",
+      "mic_noaccess": "Has bloqueado acceso a tu micrófono. Para habilitar la grabación, desbloquea el acceso al micrófono en la configuración de tu navegador. Luego inténtalo de nuevo."
+    },
+    "createaccount": {
+      "pwdfail": "La confirmación de tu contraseña no coincide con tu contraseña.",
+      "useralreadyexists": "El nombre de usuario o correo electrónico proporcionado ya existe. Por favor, intenta usar la función de 'Contraseña olvidada' si no puedes acceder a tu cuenta.",
+      "commerror": "Error de comunicación...",
+      "usernameconstraint": "Los nombres de usuario no pueden empezar con un número y no pueden incluir espacios o caracteres especiales"
+    },
+    "general": {
+      "unauthenticated": "Por favor, inicia una sesión antes de usar esta función...",
+      "loginsuccess": "Se ha iniciado la sesión exitosamente",
+      "loginfailure": "Tu nombre de usuario o contraseña es incorrecto. Por favor, intenta iniciar la sesión de nuevo o crear una nueva cuenta.",
+      "complexitySyntaxError": "No se pudo ejecutar el indicador de código. Puede haber un error sintáctico en tu código.",
+      "soundrenamed": "Se renombró el sonido exitosamente",
+      "renameSoundEmpty": "¡El nombre del sonido no puede estar vacío (o sólo contener \"_\")!",
+      "renameSoundSpecialChar": "Removiendo caracteres especiales durante el proceso de renombramiento...",
+      "renameSoundConflict": "El nombre del sonido ya está en uso",
+      "shortname": "Por favor, proporciona un nombre que tenga por lo menos 3 caracteres.",
+      "illegalCharacterInUserID": "Por favor, sólo usa caracteres regulares, números, o _ para la identificación de usuario.",
+      "userDoesNotExist": "Esta identificación de usuario no existe.",
+      "noSelfShare": "¡No puedes compartir scripts contigo mismo!"
+    },
+    "idecontroller": {
+      "running": "Ejecutando script...",
+      "success": "Script se ejecutó exitosamente",
+      "overwrite": "Ese nombre ya existe. Por favor, crea un nombre único o renombra primero el script que existe.",
+      "overwriteDeleted": "That name already exists in your deleted scripts. Please provide a unique name or restore the deleted script and rename it.",
+      "illegalname": "Por favor, sólo usa caracteres regulares, números, o _ para los nombres de los archivos.",
+      "savefailed": "No se pudo guardar el script en la nube. Por favor, guarda tu script offline para evitar perder los cambios.",
+      "blocksError": "Could not enter blocks mode: {{error}}",
+      "saveallfailed": "No se pudo guardar algunos scripts en la nube. Por favor, guarda tus cambios offline para no perderlos.",
+      "closealltabs": "Esto cerrará todas la pestañas abiertas. ¿Estás seguro/a que quieres continuar?"
+    },
+    "shareScript": {
+      "menuDescriptions": {
+        "viewOnly": "Quiero que alguien vea mi script. (No podrá editarlo.)",
+        "collaboration": "Quiero que alguien pueda editar mi script.",
+        "embedded": "Quiero poder insertar mi canción en una página web."
+      },
+      "sharedViewOnly": "Compartiste una versión no editable de {{scriptName}} con"
+    }
+  },
+  "api": {
+    "noparams": "Sin parámetros",
+    "parameters": "Parámetros",
+    "returnValue": "Valor de retorno",
+    "pasteToCodeEditor": "Paste {{name}} function into code editor",
+    "example": "Ejemplo",
+    "defaultValue": "Valor predeterminado",
+    "open": "Abrir",
+    "close": "Cerrar",
+    "types": {
+      "soundConstant": "Constante sonora",
+      "analysisConstant": "Constante de análisis",
+      "folderConstant": "Constante de archivo",
+      "effectConstant": "Constante de efecto",
+      "effectParameterConstant": "Constante de parámetro del efecto",
+      "float": "Float",
+      "floatOptional": "Número decimal, opcional",
+      "array": "Matriz",
+      "integer": "Número entero",
+      "integerOptional": "Integer, Optional",
+      "listArray": "Lista/Matriz",
+      "list": "Lista",
+      "string": "Cadena",
+      "stringOptional": "Cadena, opcional",
+      "stringNumberList": "Cadena/Número/Lista",
+      "any": "Cualquier tipo",
+      "booleanOptional": "Booleano, opcional",
+      "soundOrList": "Constante sonora o lista/matriz"
+    },
+    "analyze": {
+      "description": "Esta función analiza una característica específica de un archivo de audio.",
+      "parameters": {
+        "sound": {
+          "description": "Sonido para analizar. Típicamente es una constante del navegador de sonidos."
+        },
+        "feature": {
+          "description": "Constante de parámetro de análisis. Actualmente las funciones de análisis tienen dos parámetros: RMS_AMPLITUDE calcula el volumen del sonido y SPECTRAL_CENTROID calcula el brillo del sonido."
+        }
+      },
+      "returns": {
+        "description": "El resultado del cálculo de una característica determinada (siempre será entre 0 y 1 inclusive)."
+      },
+      "example": {
+        "python": "# Spectral centroid of a sound\ncentroid = analyze(HOUSE_BREAKBEAT_001, SPECTRAL_CENTROID)",
+        "javascript": "// Spectral centroid of a sound\nvar centroid = analyze(HOUSE_BREAKBEAT_001, SPECTRAL_CENTROID);"
+      }
+    },
+    "analyzeForTime": {
+      "description": "Esta función analiza una característica específica de un archivo de audio entre puntos específicos de inicio y fin.",
+      "parameters": {
+        "sound": {
+          "description": "Sonido para analizar. Típicamente es una constante del navegador de sonidos."
+        },
+        "feature": {
+          "description": "Constante de parámetro de análisis. Actualmente las funciones de análisis tienen dos parámetros: RMS_AMPLITUDE calcula el volumen del sonido y SPECTRAL_CENTROID calcula el brillo del sonido."
+        },
+        "sliceStart": {
+          "description": "Lugar dentro del sonido para empezar el análisis"
+        },
+        "sliceEnd": {
+          "description": "Lugar dentro del sonido para terminar el análisis"
+        }
+      },
+      "returns": {
+        "description": "El resultado del cálculo de una característica determinada (siempre será entre 0 y 1 inclusive)."
+      },
+      "example": {
+        "python": "# Spectral centroid for part of a sound\nsound = HOUSE_BREAKBEAT_001\ncentroid = analyzeForTime(sound, SPECTRAL_CENTROID, 1.25, 1.5)",
+        "javascript": "// Spectral centroid for part of a sound\nvar sound = HOUSE_BREAKBEAT_001;\nvar centroid = analyzeForTime(sound, SPECTRAL_CENTROID, 1.25, 1.5);"
+      }
+    },
+    "analyzeTrack": {
+      "description": "Esta función analiza una característica determinada de un archivo de audio.",
+      "parameters": {
+        "track": {
+          "description": "Número de pista para analizar."
+        },
+        "feature": {
+          "description": "Constante de parámetro de análisis. Actualmente las funciones de análisis tienen dos parámetros: RMS_AMPLITUDE calcula el volumen del sonido y SPECTRAL_CENTROID calcula el brillo del sonido."
+        }
+      },
+      "returns": {
+        "description": "El resultado del cálculo de una característica determinada (siempre será entre 0 y 1 inclusive)."
+      },
+      "example": {
+        "python": "# Spectral centroid of a track\nfitMedia(HOUSE_BREAKBEAT_001, 1, 1, 3)\ncentroid = analyzeTrack(1, SPECTRAL_CENTROID)",
+        "javascript": "// Spectral centroid of a track\nfitMedia(HOUSE_BREAKBEAT_001, 1, 1, 3);\nvar centroid = analyzeTrack(1, SPECTRAL_CENTROID);"
+      }
+    },
+    "analyzeTrackForTime": {
+      "description": "Esta función analiza una pista específica entre puntos de inicio y fin.",
+      "parameters": {
+        "track": {
+          "description": "Número de pista para analizar."
+        },
+        "feature": {
+          "description": "Constante de parámetro de análisis. Actualmente las funciones de análisis tienen dos parámetros: RMS_AMPLITUDE calcula el volumen del sonido y SPECTRAL_CENTROID calcula el brillo del sonido."
+        },
+        "start": {
+          "description": "Lugar dentro la pista para empezar el análisis"
+        },
+        "end": {
+          "description": "Lugar dentro la pista para terminar el análisis"
+        }
+      },
+      "returns": {
+        "description": "El resultado del cálculo de una característica determinada (siempre será entre 0 y 1 inclusive)."
+      },
+      "example": {
+        "python": "# Spectral centroid for part of a track\nfitMedia(HOUSE_BREAKBEAT_001, 1, 1, 3)\ncentroid = analyzeTrackForTime(1, SPECTRAL_CENTROID, 1.25, 1.5)",
+        "javascript": "// Spectral centroid for part of a track\nfitMedia(HOUSE_BREAKBEAT_001, 1, 1, 3);\nvar centroid = analyzeTrackForTime(1, SPECTRAL_CENTROID, 1.25, 1.5);"
+      }
+    },
+    "createAudioSlice": {
+      "description": "Devuelve una constante sonora que representa una porción del audio de un clip de audio que existe.",
+      "parameters": {
+        "sound": {
+          "description": "El sonido del cual sacar una porción. Es una constante del navegador de sonidos."
+        },
+        "sliceStart": {
+          "description": "Lugar donde comienza la porción."
+        },
+        "sliceEnd": {
+          "description": "Lugar donde termina la porción."
+        }
+      },
+      "returns": {
+        "description": "Una nueva Constante Sonora que representa la porción del audio."
+      },
+      "example": {
+        "python": "# Extract part of a sound\nsound = HOUSE_BREAKBEAT_001\nslice = createAudioSlice(sound, 1.5, 2.5)\nfitMedia(slice, 1, 1, 3)",
+        "javascript": "// Extract part of a sound\nvar sound = HOUSE_BREAKBEAT_001;\nvar slice = createAudioSlice(sound, 1.5, 2.5);\nfitMedia(slice, 1, 1, 3);"
+      }
+    },
+    "createAudioStretch": {
+      "description": "Returns a sound constant that represents a sound timestretched from its original tempo.",
+      "parameters": {
+        "sound": {
+          "description": "The sound from which to create the timestretched sound. This is a constant from the sound browser."
+        },
+        "stretchFactor": {
+          "description": "How much to timestretch the sound. Here \"2\" means \"twice as long\"."
+        }
+      },
+      "returns": {
+        "description": "A new sound constant representing the timestretched audio."
+      },
+      "example": {
+        "python": "# Stretch the sound to be twice as long\nsound = RD_ROCK_POPRHYTHM_MAINDRUMS_4\nstretched = createAudioStretch(sound, 2)\nfitMedia(stretched, 1, 1, 9)",
+        "javascript": "// Stretch the sound to be twice as long\nvar sound = RD_ROCK_POPRHYTHM_MAINDRUMS_4;\nvar stretched = createAudioStretch(sound, 2);\nfitMedia(stretched, 1, 1, 9);"
+      }
+    },
+    "dur": {
+      "description": "Devuelve la duración de un archivo de audio en compases.",
+      "parameters": {
+        "sound": {
+          "description": "El sonido cuya duración se devuelve. Típicamente es una constante del navegador de sonidos."
+        }
+      },
+      "returns": {
+        "description": "La duración en compases."
+      },
+      "example": {
+        "python": "duration = dur(HOUSE_BREAKBEAT_001)",
+        "javascript": "var duration = dur(HOUSE_BREAKBEAT_001);"
+      }
+    },
+    "finish": {
+      "description": "Tienes que llamar a esta función al final de tu script de EarSketch. Esto guarantiza que se pueda reproducir tu música en la estación de audio digital (EAD).",
+      "example": {
+        "python": "# Rest of script above this line...\nfinish()",
+        "javascript": "// Rest of script above this line...\nfinish();"
+      }
+    },
+    "fitMedia": {
+      "description": "Añade un archivo de audio a una pista determinada entre determinados momentos iniciales y finales. Se repetirá o se cortará el archivo de audio cuando sea necesario para llenar el espacio de tiempo determinado.",
+      "parameters": {
+        "sound": {
+          "description": "El sonido de audio para colocar en la pista. Típicamente es una constante del navegador de sonidos"
+        },
+        "track": {
+          "description": "Número de pista en donde insertar sonido en"
+        },
+        "start": {
+          "description": "Lugar dentro de la pista donde el sonido comezará (es decir, 1 empezará al principio del compás 1)."
+        },
+        "end": {
+          "description": "Lugar dentro de la pista donde el sonido terminará (es decir, 5 hará que el archivo de sonido termine al principio del compás 5)."
+        }
+      },
+      "example": {
+        "python": "# Add a sound to a track, repeating or trimming as necessary\n# Here it repeats from measure 2 to the start of measure 9\nfitMedia(HIPHOP_FUNKBEAT_001, 1, 2, 9)",
+        "javascript": "// Add a sound to a track, repeating or trimming as necessary\n// Here it repeats from measure 2 to the start of measure 9\nfitMedia(HIPHOP_FUNKBEAT_001, 1, 2, 9);"
+      }
+    },
+    "importImage": {
+      "description": "Esta función saca una imagen del internet y la convierte en una matriz/lista bidimensional de valores en escala de grises o una lista tridimensional de valores de color RGB, adaptada al número determinado de filas y columnas.",
+      "parameters": {
+        "url": {
+          "description": "La URL en que se ubica la imagen"
+        },
+        "nrows": {
+          "description": "El número de filas de datos de píxeles para devolver (la imagen será adaptada para coincidir con este número de filas)"
+        },
+        "ncols": {
+          "description": "El número de columnas de datos de píxeles para devolver (la imagen será adaptada para coincidir con este número de columnas)"
+        },
+        "includeRGB": {
+          "default": "False",
+          "description": "Si es false (falso), devuelve una lista bidimensional en escala de grises. Si es true (cierto), devuelve una lista tridimensional RBG de píxeles de color. Las tres dimensiones son para la R, G y B, respectivamente."
+        }
+      },
+      "returns": {
+        "description": "Lista multidimensional de números enteros (0-255) que representan píxeles."
+      },
+      "example": {
+        "python": "# Turn an image into a 10x10 grayscale list\nurl = \"https://cdn.pixabay.com/photo/2012/04/05/01/17/ear-25595_640.png\"\npixelData = importImage(url, 10, 10, False)",
+        "javascript": "// Turn an image into a 10x10 grayscale list\nvar url = \"https://cdn.pixabay.com/photo/2012/04/05/01/17/ear-25595_640.png\";\nvar pixelData = importImage(url, 10, 10, false);"
+      }
+    },
+    "importFile": {
+      "description": "Esta función consigue un archivo del internet y devuelve sus contenidos en forma de cadena de caracteres.",
+      "parameters": {
+        "url": {
+          "description": "La URL en que se ubica la imagen"
+        }
+      },
+      "returns": {
+        "description": "Contenidos del archivo en forma de cadena de caracteres."
+      },
+      "example": {
+        "python": "# Load a file via URL\nfileData = importFile(\"https://www.w3.org/TR/PNG/iso_8859-1.txt\")",
+        "javascript": "// Load a file via URL\nvar fileData = importFile(\"https://www.w3.org/TR/PNG/iso_8859-1.txt\");"
+      }
+    },
+    "init": {
+      "description": "Esto debe ser la primera llamada a función en cada script de EarSketch. Prepara la estación de audio digital para crear tu música.",
+      "example": {
+        "python": "init()\n# Rest of script below this line...",
+        "javascript": "init();\n// Rest of script below this line..."
+      }
+    },
+    "insertMedia": {
+      "description": "Inserta el archivo multimedia entero en una pista determinada en un momento de inicio determinado.",
+      "parameters": {
+        "sound": {
+          "description": "Sonido para insertar en la pista. Típicamente es una constante del navegador de sonidos"
+        },
+        "track": {
+          "description": "Número de pista en donde insertar sonido en"
+        },
+        "start": {
+          "description": "El lugar dentro de la pista donde empieza la reproducción del sonido. (El sonido se tocará una vez, así que el momento final se depende de la duración del sonido.)"
+        }
+      },
+      "example": {
+        "python": "# Add a sound on track 1, measure 2, beat 3\ninsertMedia(HOUSE_BREAKBEAT_003, 1, 2.5)",
+        "javascript": "// Add a sound on track 1, measure 2, beat 3\ninsertMedia(HOUSE_BREAKBEAT_003, 1, 2.5);"
+      }
+    },
+    "insertMediaSection": {
+      "description": "Inserta parte de un archivo de audio en un lugar determinado de una pista determinada.",
+      "parameters": {
+        "sound": {
+          "description": "Sonido para insertar en la pista. Típicamente es una constante del navegador de sonidos"
+        },
+        "track": {
+          "description": "Número de pista en donde insertar sonido en"
+        },
+        "start": {
+          "description": "Lugar dentro de la pista donde el sonido comezará (es decir, 1 empezará al principio del compás 1)"
+        },
+        "sliceStart": {
+          "description": "El lugar de comienzo dentro del sonido incluido (por ejemplo, 1.0 es el punto inicial del sonido y 2.0 es el compás 2 del sonido)"
+        },
+        "sliceEnd": {
+          "description": "El lugar donde termina el fragmento incluido del sonido (por ejemplo, 2.0 es el compás 2 del sonido)"
+        }
+      },
+      "example": {
+        "python": "# Add part of a sound to a track\nsound = RD_UK_HOUSE_WURLITZER_3\ninsertMediaSection(sound, 1, 1.5, 2.5, 3.0)",
+        "javascript": "// Add part of a sound to a track\nvar sound = RD_UK_HOUSE_WURLITZER_3;\ninsertMediaSection(sound, 1, 1.5, 2.5, 3.0);"
+      }
+    },
+    "makeBeat1": {
+      "description": "Crea un patrón rítmico a través de una cadena de caracteres determinada. Esta cadena de caracteres puede ser de CUALQUIER tamaño. Se recomienda que escojas cadenas en múltiplos de 16 (por ejemplo, 16, 32, 64, etc.) porque esto hace que las duraciones de tu patrones coincidan con los compases (cada compás tiene 16 caracteres).",
+      "parameters": {
+        "sound": {
+          "description": "Un solo sonido o lista/arreglo de sonidos. Típicamente es una constante del navegador de sonidos"
+        },
+        "track": {
+          "description": "Pista en donde colocar el patrón"
+        },
+        "start": {
+          "description": "Lugar dentro de la pista donde el sonido comezará (es decir, 1 empezará al principio del compás 1)"
+        },
+        "beat": {
+          "description": "Una cadena que indica cúal patrón rítmico se tocará. \"0\" pone el sonido por una semicorchea. \"+\" prolonga o extiende el sonido por una semicorchea adicional. \"-\" crea silencio por una semicorchea. Si el primer argumento de makeBeat es una lista/arreglo de sonidos, el \"0\" a \"9\" y \"A\" a \"F\" pondrá el sonido asociado con ese número de la secuencia de la lista/arreglo por una semicorchea."
+        }
+      },
+      "example": {
+        "python": "# Remix sounds into a new beat\ns = HIPHOP_FUNKBEAT_001\nmakeBeat(s, 1, 1, \"0++-0---0---0---\")\ns = [Y01_HI_HATS_1, Y01_OPEN_HI_HATS_1]\nmakeBeat(s, 2, 1, \"--10--10--100010\")",
+        "javascript": "// Remix sounds into a new beat\nvar s1 = HIPHOP_FUNKBEAT_001;\nmakeBeat(s1, 1, 1, \"0++-0---0---0---\");\nvar s2 = [Y01_HI_HATS_1, Y01_OPEN_HI_HATS_1];\nmakeBeat(s2, 2, 1, \"--10--10--100010\");\n"
+      }
+    },
+    "makeBeat2": {
+      "description": "Crea un patrón rítmico a través de una cadena de caracteres determinada. Esta cadena de caracteres puede ser de CUALQUIER tamaño. Se recomienda que escojas cadenas en múltiplos de 16 (por ejemplo, 16, 32, 64, etc.) porque esto hace que las duraciones de tu patrones coincidan con los compases (cada compás tiene 16 caracteres).",
+      "parameters": {
+        "sound": {
+          "description": "Un solo sonido o lista/arreglo de sonidos. Típicamente es una constante del navegador de sonidos"
+        },
+        "track": {
+          "description": "Pista en donde colocar el patrón"
+        },
+        "start": {
+          "description": "Lugar dentro de la pista donde el sonido comezará (es decir, 1 empezará al principio del compás 1)"
+        },
+        "beat": {
+          "description": "Una cadena que indica cúal patrón rítmico se tocará. \"0\" pone el sonido por una semicorchea. \"+\" prolonga o extiende el sonido por una semicorchea adicional. \"-\" crea silencio por una semicorchea. Si el primer argumento de makeBeat es una lista/arreglo de sonidos, el \"0\" a \"9\" y \"A\" a \"F\" pondrá el sonido asociado con ese número de la secuencia de la lista/arreglo por una semicorchea."
+        },
+        "stepsPerMeasure": {
+          "description": "A number that specifies the length of time for a single character in your beat string. The default value of 16 results in one sixteenth note."
+        }
+      },
+      "example": {
+        "python": "# Bongo triplets\nmakeBeat(IRCA_OS_BONGO_HIGH_OPEN, 1, 1, \"000\", 3)\nmakeBeat(IRCA_OS_BONGO_LOW_OPEN, 2, 1, \"0000\", 4)",
+        "javascript": "// Bongo triplets\nmakeBeat(IRCA_OS_BONGO_HIGH_OPEN, 1, 1, \"000\", 3);\nmakeBeat(IRCA_OS_BONGO_LOW_OPEN, 2, 1, \"0000\", 4);"
+      }
+    },
+    "makeBeatSlice1": {
+      "description": "Crea un patrón rítmico a través de una cadena de caracteres. Especifica la posición inicial dentro del archivo de sonido. A diferencia de makeBeat, que siempre toca los sonidos desde el principio, makeBeatSlice permite que hagas ritmos que combinen muchas porciones diferentes de sonido del mismo archivo.",
+      "parameters": {
+        "sound": {
+          "description": "Un solo sonido. Típicamente es una constante del navegador de sonidos"
+        },
+        "track": {
+          "description": "Pista en donde colocar el patrón"
+        },
+        "start": {
+          "description": "Lugar dentro de la pista donde el sonido comezará (es decir, 1 empezará al principio del compás 1)"
+        },
+        "beat": {
+          "description": "Una cadena que indica cúal patrón rítmico se tocará. \"0\" a \"9\" y \"A\" a \"F\" pone el archivo de sonido indicado por el número de índice correspondiente de la lista/arreglo beatNumber por una semicorchea. \"+\" prolonga o extiende el archivo de sonido por una semicorchea. \"-\" crea silencio por una semicorchea."
+        },
+        "sliceStarts": {
+          "description": "Una lista/arreglo de puntos de comienzo dentro del sonido. Es decir, [1.0, 2.5] crea dos puntos en el compás 1 y compás 2.5 del sonido. En la cadena de tiempos, se puede referir a estos puntos con \"0\" y \"1\" respectivamente."
+        }
+      },
+      "example": {
+        "python": "# Slice and rearrange by sixteenth notes\ns = RD_RNB_MOOGLEAD_10\nslices = [1.0, 1.375, 1.25, 1.5, 2.0, 2.25]\nmakeBeatSlice(s, 1, 1, \"4--04-0-30-10+30\", slices)",
+        "javascript": "// Slice and rearrange by sixteenth notes\nvar s = RD_RNB_MOOGLEAD_10;\nvar slices = [1.0, 1.375, 1.25, 1.5, 2.0, 2.25];\nmakeBeatSlice(s, 1, 1, \"4--04-0-30-10+30\", slices);"
+      }
+    },
+    "makeBeatSlice2": {
+      "description": "Crea un patrón rítmico a través de una cadena de caracteres. Especifica la posición inicial dentro del archivo de sonido. A diferencia de makeBeat, que siempre toca los sonidos desde el principio, makeBeatSlice permite que hagas ritmos que combinen muchas porciones diferentes de sonido del mismo archivo.",
+      "parameters": {
+        "sound": {
+          "description": "Un solo sonido. Típicamente es una constante del navegador de sonidos"
+        },
+        "track": {
+          "description": "Pista en donde colocar el patrón"
+        },
+        "start": {
+          "description": "Lugar dentro de la pista donde el sonido comezará (es decir, 1 empezará al principio del compás 1)"
+        },
+        "beat": {
+          "description": "Una cadena que indica cúal patrón rítmico se tocará. \"0\" a \"9\" y \"A\" a \"F\" pone el archivo de sonido indicado por el número de índice correspondiente de la lista/arreglo beatNumber por una semicorchea. \"+\" prolonga o extiende el archivo de sonido por una semicorchea. \"-\" crea silencio por una semicorchea."
+        },
+        "sliceStarts": {
+          "description": "Una lista/arreglo de puntos de comienzo dentro del sonido. Es decir, [1.0, 2.5] crea dos puntos en el compás 1 y compás 2.5 del sonido. En la cadena de tiempos, se puede referir a estos puntos con \"0\" y \"1\" respectivamente."
+        },
+        "stepsPerMeasure": {
+          "description": "A number that specifies the length of time for a single character in your beat string. The default value of 16 results in one sixteenth note."
+        }
+      },
+      "example": {
+        "python": "# Slice and rearrange by eighth notes\nsound = HIPHOP_TRAPHOP_BEAT_002\neighths = [1.0, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875]\nbeat = \"01261264\"\nmakeBeatSlice(sound, 1, 1, beat, eighths, 8)",
+        "javascript": "// Slice and rearrange by eighth notes\nvar sound = HIPHOP_TRAPHOP_BEAT_002;\nvar eighths = [1.0, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875];\nvar beat = \"01261264\";\nmakeBeatSlice(sound, 1, 1, beat, eighths, 8);"
+      }
+    },
+    "print": {
+      "description": "Muestra el valor en la consola.",
+      "parameters": {
+        "input": {
+          "description": "Valor(es) para imprimir"
+        }
+      },
+      "example": {
+        "python": "print(1 + 2)\nprint(\"hello!\")"
+      }
+    },
+    "println": {
+      "description": "Muestra el valor en la consola.",
+      "parameters": {
+        "input": {
+          "description": "Valor(es) para imprimir"
+        }
+      },
+      "example": {
+        "javascript": "println(1 + 2);\nprintln(\"hello!\");"
+      }
+    },
+    "readInput": {
+      "description": "Usa esta función para pedir respuestas de un/a usuario/a.",
+      "parameters": {
+        "prompt": {
+          "description": "Mensaje a el/la usuario/a pidiendo una respuesta."
+        }
+      },
+      "returns": {
+        "description": "El resultado de la respuesta de el/la usuario/a."
+      },
+      "example": {
+        "python": "# User-provided beat string\nbeat = readInput(\"Enter a beat, like 0-0-0\")\nmakeBeat(OS_CLAP01, 1, 1, beat)",
+        "javascript": "// User-provided beat string\nvar beat = readInput(\"Enter a beat, like 0-0-0\");\nmakeBeat(OS_CLAP01, 1, 1, beat);"
+      }
+    },
+    "replaceListElement": {
+      "description": "Reemplazar cada apariencia de un elemento de una lista/matriz con un nuevo elemento.",
+      "parameters": {
+        "list": {
+          "description": "Lista/arreglo original"
+        },
+        "elementToReplace": {
+          "description": "Elemento de la lista para reemplazar."
+        },
+        "withElement": {
+          "description": "Nuevo elemento que reemplazará cada apariencia del elementoParaReemplazar."
+        }
+      },
+      "example": {
+        "python": "# Replace OS_SNARE01 wth OS_CLAP01\nsounds = [OS_KICK01, OS_SNARE01, OS_CLOSEDHAT01]\nreplaced = replaceListElement(sounds, OS_SNARE01, OS_CLAP01)",
+        "javascript": "// Replace OS_SNARE01 wth OS_CLAP01\nvar sounds = [OS_KICK01, OS_SNARE01, OS_CLOSEDHAT01];\nvar replaced = replaceListElement(sounds, OS_SNARE01, OS_CLAP01);"
+      }
+    },
+    "replaceString": {
+      "description": "Esta función reemplaza cada apariencia de un carácter de la cadena original con un nuevo carácter.",
+      "parameters": {
+        "string": {
+          "description": "Cadena original"
+        },
+        "characterToReplace": {
+          "description": "Carácter de la cadena original para reemplazar"
+        },
+        "withCharacter": {
+          "description": "Nuevo carácter que reemplazará cada apariencia del caracterParaReemplazar"
+        }
+      },
+      "returns": {
+        "description": "Nueva cadena con el/los carácter(es) apropiado(s) reemplazado(s)"
+      },
+      "example": {
+        "python": "# Change all '0's to '1's\nbeat1 = \"0---0---0---0---\"\nbeat2 = replaceString(beat1, \"0\", \"1\")",
+        "javascript": "// Change all '0's to '1's\nvar beat1 = \"0---0---0---0---\";\nvar beat2 = replaceString(beat1, \"0\", \"1\");"
+      }
+    },
+    "reverseList": {
+      "description": "Invertir el order de los elementos en una lista/matriz.",
+      "parameters": {
+        "list": {
+          "description": "Lista/arreglo para revertir"
+        }
+      },
+      "returns": {
+        "description": "Una nueva lista/matriz con los elementos en orden inverso"
+      },
+      "example": {
+        "python": "# Reverse a list of sounds\nsounds = [OS_CLAP04, OS_COWBELL03, OS_LOWTOM02]\nreversed = reverseList(sounds)",
+        "javascript": "// Reverse an array of sounds\nvar sounds = [OS_CLAP04, OS_COWBELL03, OS_LOWTOM02];\nvar reversed = reverseList(sounds);"
+      }
+    },
+    "reverseString": {
+      "description": "Invertir el orden de los caracteres en una cadena.",
+      "parameters": {
+        "string": {
+          "description": "Cadena para revertir"
+        }
+      },
+      "returns": {
+        "description": "Una nueva cadena con los caracteres en orden inverso"
+      },
+      "example": {
+        "python": "# Reverse a beat string\nbeat = \"0+++0---0----000\"\nreversed = reverseString(beat)",
+        "javascript": "// Reverse a beat string\nvar beat = \"0+++0---0----000\";\nvar reversed = reverseString(beat);"
+      }
+    },
+    "rhythmEffects": {
+      "description": "Crea un envelope del efecto rítimico a través de una cadena de caracteres determinada.",
+      "parameters": {
+        "track": {
+          "description": "Pista en donde colocar el patrón (o MIX_TRACK para aplicarlo a todas las pistas)."
+        },
+        "effect": {
+          "description": "Opciones: BANDPASS, CHORUS, COMPRESSOR, DELAY, DISTORTION, EQ3BAND, FILTER, FLANGER, PAN, PHASER, PITCHSHIFT, REVERB, RINGMOD, TREMOLO, VOLUME o WAH."
+        },
+        "parameter": {
+          "description": "Constante que indica para cúal parámetro del effectType se crea el envelope. (Mira el enlace: <a href='#' onclick='event.preventDefault(); loadCurriculumChapter(\"/en/v1/every-effect-explained-in-detail.html\")'>Una explicación detallada de cada efecto</a> en la barra lateral de currículo para una lista competa de parámetros del efecto.)"
+        },
+        "values": {
+          "description": "Lista/arreglo de valores de parámetro del efecto (por ejemplo, [0.0, 5.3, -12])."
+        },
+        "start": {
+          "description": "Lugar dentro de la pista donde el sonido comezará (es decir, 1 empezará al principio del compás 1)"
+        },
+        "beat": {
+          "description": "Una cadena que muestra el patrón de envelope rítimico que se creará. Un número entre \"0\" a \"9\" y \"A\" a \"F\" usa, en el momento determinado, el valor de parámetro del efecto que corresponde con el número de índice de la lista/matriz de efecto durante una semicorchea, o decimosexto de nota. \"+\" continúa o sostiene el valor de parámetro durante una semicorchea adicional. \"-\" crea un cambio gradual (una rampa) al siguiente valor de parámetro durante una semicorchea."
+        },
+        "stepsPerMeasure": {
+          "description": "A number that specifies the length of time of a single character in your beatString. The default value of 16 results in one sixteenth note."
+        }
+      },
+      "example": {
+        "python": "# Change the pitchshift over time\nfitMedia(DUBSTEP_BASS_WOBBLE_015, 1, 1, 3)\nrhythmEffects(1, PITCHSHIFT, PITCHSHIFT_SHIFT, [0, -12], 1, \"0---1++0\", 4)",
+        "javascript": "// Change the pitchshift over time\nfitMedia(DUBSTEP_BASS_WOBBLE_015, 1, 1, 3);\nrhythmEffects(1, PITCHSHIFT, PITCHSHIFT_SHIFT, [0, -12], 1, \"0---1++0\", 4);"
+      }
+    },
+    "selectRandomFile": {
+      "description": "Selecciona un archivo de audio al azar de una carpeta determinada.",
+      "parameters": {
+        "folderSubstring": {
+          "description": "Subcadena que indica de qué carpetas estándares escojer un sonido al azar. Típicamente es parte de un nombre de carpeta (no una constante de sonido) del navegador de sonidos."
+        }
+      },
+      "returns": {
+        "description": "Una Constante Sonora escogida al azar de una carpeta determinada."
+      },
+      "example": {
+        "python": "# Choose a random sound from a folder\nsound = selectRandomFile(ALT_POP_GUITAR)\nfitMedia(sound, 1, 1, 5)",
+        "javascript": "// Choose a random sound from a folder\nvar sound = selectRandomFile(ALT_POP_GUITAR);\nfitMedia(sound, 1, 1, 5);"
+      }
+    },
+    "setEffect1": {
+      "description": "Esta función aplica un efecto a un número de pista determinado y establece un valor particular para el parámetro del efecto durante toda la pista. Para información detallada sobre todos los efectos disponibles con setEffect(), por favor, ve a <a href='#' onclick='event.preventDefault(); loadCurriculumChapter(\"/en/v1/every-effect-explained-in-detail.html\")'>Every Effect Explained in Detail</a>en el currículo.",
+      "parameters": {
+        "track": {
+          "description": "La pista en donde colocar el efecto (o MIX_TRACK para aplicarlo a todas las pistas)"
+        },
+        "type": {
+          "description": "Opciones: BANDPASS, CHORUS, COMPRESSOR, DELAY, DISTORTION, EQ3BAND, FILTER, FLANGER, PAN, PHASER, PITCHSHIFT, REVERB, RINGMOD, TREMOLO, VOLUME o WAH"
+        },
+        "parameter": {
+          "description": "Constante que indica para cúal parámetro del effectType se crea el envelope. (Ve a <a href='#' onclick='event.preventDefault(); loadCurriculumChapter(\"/en/v1/every-effect-explained-in-detail.html\")'>Una explicación detallada de cada efecto</a>en la barra lateral de currículo para una lista completa de parámetros del efecto.)"
+        },
+        "value": {
+          "description": "Parámetro de valor del efecto"
+        }
+      },
+      "example": {
+        "python": "# Apply a delay effect\nfitMedia(Y11_SNARE_1, 1, 1, 5)\nsetEffect(1, DELAY, DELAY_TIME, 145)",
+        "javascript": "// Apply a delay effect\nfitMedia(Y11_SNARE_1, 1, 1, 5);\nsetEffect(1, DELAY, DELAY_TIME, 250);"
+      }
+    },
+    "setEffect2": {
+      "description": "Esta función aplica un efecto a un número de pista determinado. A diferencia de la otra versión de setEffect(), hay argumentos adicionales para crear un envelope que cambie el valor de un efecto de parámetro a lo largo del tiempo. Para información detallada sobre todos los efectos disponibles con setEffect(), por favor, ve al currículo: <a href='#' onclick='event.preventDefault(); loadCurriculumChapter(\"/en/v1/every-effect-explained-in-detail.html\")'>Every Effect Explained in Detail</a>",
+      "parameters": {
+        "startValue": {
+          "description": "Parámetro de valor del efecto al comienzo del envelope del efecto"
+        },
+        "start": {
+          "description": "Lugar dentro de la pista del startValue"
+        },
+        "endValue": {
+          "description": "Valor de parámetro del efecto al final del envelope del efecto"
+        },
+        "end": {
+          "description": "Lugar dentro de la pista del valorFinal"
+        }
+      },
+      "example": {
+        "python": "# Increase the filter frequency over time\nfitMedia(HOUSE_BREAK_FILL_001, 1, 1, 3)\nsetEffect(1, FILTER, FILTER_FREQ, 600, 1, 6000, 3)",
+        "javascript": "// Increase the filter frequency over time\nfitMedia(HOUSE_BREAK_FILL_001, 1, 1, 3);\nsetEffect(1, FILTER, FILTER_FREQ, 600, 1, 6000, 3);"
+      }
+    },
+    "setTempo1": {
+      "description": "Establece el tempo del proyecto.",
+      "parameters": {
+        "tempo": {
+          "description": "El tempo del proyecto en pulsaciones por minuto (PPM). El tempo mínimo es 45 PPM. El tempo máximo es 220 PPM."
+        }
+      },
+      "example": {
+        "python": "# Set the tempo to 110 BPM\nsetTempo(110)",
+        "javascript": "// Set the tempo to 110 BPM\nsetTempo(110);"
+      }
+    },
+    "setTempo2": {
+      "description": "Cambiar el tempo de una sección del proyecto.",
+      "parameters": {
+        "startTempo": {
+          "description": "Tempo al comienzo de una sección de canción en pulsaciones por minuto (PPM)"
+        },
+        "start": {
+          "description": "Compás donde la sección comienza"
+        },
+        "endTempo": {
+          "description": "Tempo al final de una sección (si se omite, el nuevo tempo continúa hasta el próximo punto de tempo)"
+        },
+        "end": {
+          "description": "Compás donde la sección termina"
+        }
+      },
+      "example": {
+        "python": "# Set the tempo to 110 BPM at measure 2\nsetTempo(110, 2)\n# Ramp tempo from 80 to 140 BPM from measures 3 to 6\nsetTempo(80, 3, 140, 6)",
+        "javascript": "// Set the tempo to 110 BPM at measure 2\nsetTempo(110, 2);\n// Ramp tempo from 80 to 140 BPM from measures 3 to 6\nsetTempo(80, 3, 140, 6);"
+      }
+    },
+    "shuffleList": {
+      "description": "Reorganizar los elementos en una lista/matriz al azar.",
+      "parameters": {
+        "list": {
+          "description": "Lista/arrelgo para reproducir en orden aleatorio"
+        }
+      },
+      "returns": {
+        "description": "Una nueva lista/matriz con el orden de la lista de elementos organizado al azar."
+      },
+      "example": {
+        "python": "# Shuffle a list of sounds\nsounds = [OS_CLAP04, OS_COWBELL03, OS_LOWTOM02]\nshuffled = shuffleList(sounds)",
+        "javascript": "// Shuffle an array of sounds\nvar sounds = [OS_CLAP04, OS_COWBELL03, OS_LOWTOM02];\nvar shuffled = shuffleList(sounds);"
+      }
+    },
+    "shuffleString": {
+      "description": "Reorganizar los caracteres en una cadena al azar.",
+      "parameters": {
+        "string": {
+          "description": "Cadena para reproducir en orden aleatorio"
+        }
+      },
+      "returns": {
+        "description": "Una nueva cadena con el orden de los caracteres organizado al azar."
+      },
+      "example": {
+        "python": "# Shuffle a beat string\nbeat = \"0-0-0-0-0-0-0-0-\"\nshuffled = shuffleString(beat)",
+        "javascript": "// Shuffle a beat string\nvar beat = \"0-0-0-0-0-0-0-0-\";\nvar shuffled = shuffleString(beat);"
+      }
+    }
+  },
+  "templates": {
+    "python": "# descripción: \nfrom earsketch import *\n\nsetTempo(120)\n",
+    "javascript": "// descripción: \nsetTempo(120);\n"
+  },
+  "console": {
+    "warning": "Warning",
+    "error": "Error",
+    "errors": {
+      "AssertionError": "An assert statement failed",
+      "AttributeError": "There is a mismatch between the object and the attribute",
+      "ImportError": "The appropriate packages cannot be found or imported",
+      "IndentationError": "There is an indentation error in the code (lack or extra spaces)",
+      "IndexError": "There is an error using an out of range index",
+      "KeyError": "There is an error using a dictionary key that does not exist",
+      "NameError": "There is an error with a variable or function name that is not defined",
+      "ParseError": "There is an error when reading the code",
+      "SyntaxError": "There is an error with the syntax (or arrangement) of code",
+      "TypeError": "There is an error with the expected data type",
+      "TokenError": "There is an unexpected token error (extra or missing comma, space, or character) in the code",
+      "ValueError": "A provided argument is not within the set or range of acceptable values for a function",
+      "RangeError": "A provided argument is not within the set or range of acceptable values for a function",
+      "ReferenceError": "There is an error with a variable or function name that is not defined",
+      "NetworkError": "Please try running the code again. If the issue persists, check your internet connection or contact network administrator.",
+      "ServerError": "Please try running the code again. If the issue persists, please report the issue using 'Report Error' in the information menu."
+    }
+  }
+}
