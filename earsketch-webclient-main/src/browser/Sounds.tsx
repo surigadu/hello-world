@@ -20,10 +20,12 @@ import { BrowserTabType } from "./BrowserTab"
 
 import { SearchBar } from "./Utils"
 import { CheckboxButton } from "../Utils"
-import { registerLocalSound, registerFileServerSound, removeLocalSound, getAllLocalSounds, toConstantName, FILE_SERVER, setLocalSoundTempo, getLocalSound } from "../audio/localSounds"
+import { registerLocalSound, registerFileServerSound, removeLocalSound, getAllLocalSounds, toConstantName, FILE_SERVER, setLocalSoundTempo, getLocalSound, getDecodedBuffer } from "../audio/localSounds"
 import { cache as audioLibraryCache } from "../app/audiolibrary"
 import { useSampleLibrary } from "../audio/sampleLibraryCache"
 import { useSelectedClip, setSelectedClip, type SelectedClipInfo } from "../daw/clipSelection"
+import { drawMiniWaveform } from "../audio/waveformMini"
+import { replaceFilekeyOnLine } from "../ide/Editor"
 
 // TODO: Consider passing these down as React props or dispatching via Redux.
 export const callbacks = {
@@ -496,48 +498,63 @@ interface LocalSoundRowProps {
     tabsOpen: boolean
     theme: string
     meta?: SampleMeta
+    selectedClip?: SelectedClipInfo | null
+    matchActive?: boolean
 }
 
-const LocalSoundRow = ({ name, fileName, blobUrl, onRemove, onPaste, onTempoChange, tabsOpen, theme, meta }: LocalSoundRowProps) => {
+const LocalSoundRow = ({ name, fileName, blobUrl, onRemove, onPaste, onTempoChange, tabsOpen, theme, meta, selectedClip, matchActive }: LocalSoundRowProps) => {
     const audioRef = useRef<HTMLAudioElement | null>(null)
     const [playing, setPlaying] = useState(false)
     const [editingBpm, setEditingBpm] = useState(false)
     const [bpmInput, setBpmInput] = useState("")
     const [durationSec, setDurationSec] = useState<number | null>(null)
+    const [swapStatus, setSwapStatus] = useState<"idle" | "ok" | "fail">("idle")
     const rowRef = useRef<HTMLDivElement>(null)
+    const waveCanvasRef = useRef<HTMLCanvasElement>(null)
     const metaLoadStarted = useRef(false)
+    const waveLoadStarted = useRef(false)
 
     // Read current tempo from registry for display
     const currentTempo = getLocalSound(name)?.entity.tempo
 
-    // Lazy: only fetch audio metadata when the row scrolls into view. This
-    // avoids spawning hundreds of <audio> elements at mount time for large
-    // local libraries — the heaviest hit on initial render speed.
+    // Lazy: only fetch audio metadata + waveform when the row scrolls into
+    // view. Single IntersectionObserver kicks off both jobs.
     useEffect(() => {
         if (!rowRef.current) return
-        const startMetaLoad = () => {
-            if (metaLoadStarted.current) return
-            metaLoadStarted.current = true
-            const a = new Audio()
-            a.preload = "metadata"
-            a.addEventListener("loadedmetadata", () => {
-                if (!isNaN(a.duration) && isFinite(a.duration)) setDurationSec(a.duration)
-            }, { once: true })
-            a.src = blobUrl
+        const startWork = () => {
+            if (!metaLoadStarted.current) {
+                metaLoadStarted.current = true
+                const a = new Audio()
+                a.preload = "metadata"
+                a.addEventListener("loadedmetadata", () => {
+                    if (!isNaN(a.duration) && isFinite(a.duration)) setDurationSec(a.duration)
+                }, { once: true })
+                a.src = blobUrl
+            }
+            if (!waveLoadStarted.current && waveCanvasRef.current) {
+                waveLoadStarted.current = true
+                getDecodedBuffer(name).then(buf => {
+                    // Wait one frame so the canvas has its final CSS width
+                    requestAnimationFrame(() => {
+                        const c = waveCanvasRef.current
+                        if (c && buf) drawMiniWaveform(c, buf, theme === "light" ? "#b45309" : "#fbbf24")
+                    })
+                }).catch(() => { /* decode error — leave canvas blank */ })
+            }
         }
         if (typeof IntersectionObserver === "undefined") {
-            startMetaLoad()
+            startWork()
             return
         }
         const obs = new IntersectionObserver(entries => {
             if (entries.some(e => e.isIntersecting)) {
-                startMetaLoad()
+                startWork()
                 obs.disconnect()
             }
         }, { rootMargin: "200px" })
         obs.observe(rowRef.current)
         return () => obs.disconnect()
-    }, [blobUrl])
+    }, [blobUrl, name, theme])
 
     const togglePreview = () => {
         if (!audioRef.current) {
@@ -689,6 +706,36 @@ const LocalSoundRow = ({ name, fileName, blobUrl, onRemove, onPaste, onTempoChan
                                 <i className="icon icon-paste2" />
                             </button>
                         )}
+                        {/* Swap selected clip with this sound */}
+                        {matchActive && selectedClip && selectedClip.filekey !== name && selectedClip.sourceLine != null && (
+                            <button
+                                className={`text-[10px] px-1.5 py-0.5 rounded font-semibold transition-colors shrink-0 ${
+                                    swapStatus === "ok"
+                                        ? "bg-green-600 text-white"
+                                        : swapStatus === "fail"
+                                            ? "bg-red-500 text-white"
+                                            : theme === "light"
+                                                ? "bg-yellow-600 text-white hover:bg-yellow-700"
+                                                : "bg-yellow-500 text-gray-900 hover:bg-yellow-400"
+                                }`}
+                                onClick={() => {
+                                    if (!selectedClip || selectedClip.sourceLine == null) return
+                                    const ok = replaceFilekeyOnLine(selectedClip.sourceLine, selectedClip.filekey, name)
+                                    setSwapStatus(ok ? "ok" : "fail")
+                                    if (ok) {
+                                        // Move the DAW selection to the new filekey so further swaps keep working
+                                        setSelectedClip({
+                                            ...selectedClip,
+                                            filekey: name,
+                                        })
+                                    }
+                                    window.setTimeout(() => setSwapStatus("idle"), 1500)
+                                }}
+                                title={`Swap ${selectedClip.filekey} → ${name} on line ${selectedClip.sourceLine}`}
+                            >
+                                {swapStatus === "ok" ? "✓ swapped" : swapStatus === "fail" ? "not found" : "↔ swap"}
+                            </button>
+                        )}
                         {/* Remove */}
                         <button
                             className="text-xs px-1 text-red-500 dark:text-red-400"
@@ -699,6 +746,16 @@ const LocalSoundRow = ({ name, fileName, blobUrl, onRemove, onPaste, onTempoChan
                         </button>
                     </div>
                 </div>
+            </div>
+            {/* Mini-waveform — drawn on first viewport intersection. Stays out
+                of the way until the row scrolls in so the panel renders fast. */}
+            <div className={`pl-2 pr-2 ${theme === "light" ? "bg-yellow-50" : "bg-yellow-900/10"}`}>
+                <canvas
+                    ref={waveCanvasRef}
+                    className="block w-full"
+                    style={{ height: 22, opacity: 0.85 }}
+                    aria-hidden="true"
+                />
             </div>
         </div>
     )
@@ -1552,6 +1609,8 @@ const LocalSoundsSection = () => {
                                         tabsOpen={tabsOpen}
                                         theme={theme}
                                         meta={byName.get(name)}
+                                        selectedClip={selectedClip}
+                                        matchActive={filters.matchSelectedClip && !!selectedClip}
                                     />
                                 ))}
                             </div>

@@ -448,6 +448,46 @@ export function pasteCode(code: string) {
     }
 }
 
+// Replace the first occurrence of `oldFilekey` on `lineNumber` with
+// `newFilekey`. Used by the LOCAL FILES "Swap clip" action. If the exact
+// line lookup fails, falls back to scanning ±3 lines around the target so
+// minor source-line drift doesn't break the swap.
+//
+// Returns true on success, false if the old filekey couldn't be found.
+export function replaceFilekeyOnLine(lineNumber: number, oldFilekey: string, newFilekey: string): boolean {
+    if (view.state.readOnly) {
+        shakeImportButton()
+        return false
+    }
+    const doc = view.state.doc
+    if (lineNumber < 1 || lineNumber > doc.lines) {
+        return false
+    }
+    const tryLine = (n: number): boolean => {
+        if (n < 1 || n > doc.lines) return false
+        const line = doc.line(n)
+        const idx = line.text.indexOf(oldFilekey)
+        if (idx < 0) return false
+        const from = line.from + idx
+        const to = from + oldFilekey.length
+        view.dispatch({
+            changes: { from, to, insert: newFilekey },
+            selection: { anchor: from + newFilekey.length },
+        })
+        return true
+    }
+    if (tryLine(lineNumber)) return true
+    // Fallback — search nearby lines (clip.sourceLine can be off by 1-2 for
+    // multi-line fitMedia calls).
+    for (let delta = 1; delta <= 3; delta++) {
+        if (tryLine(lineNumber - delta)) return true
+        if (tryLine(lineNumber + delta)) return true
+    }
+    return false
+}
+
+
+
 export function highlightError(err: any) {
     const language = ESUtils.parseLanguage(tabs.selectActiveTabScript(store.getState()).name)
     let lineNumber = language === "python" ? err.traceback?.[0]?.lineno : err.lineNumber

@@ -104,3 +104,19 @@ runnable-as-localhost setup.
 - Workspace recovery note: the skulpt vendor blobs
   (`lib/skulpt/dist/skulpt.min.js` and `skulpt-stdlib.js`) are
   .gitignore'd; restored from jsdelivr CDN after the accidental delete.
+
+## Swap-clip action + browser waveform (Jun 2026)
+- `Editor.tsx` — new `replaceFilekeyOnLine(lineNumber, oldKey, newKey)` API.
+  Targets the first occurrence of `oldKey` on the given source line, falls
+  back to ±3 lines for fitMedia calls split across multiple lines. Returns
+  true/false so the UI can surface feedback.
+- `Sounds.tsx` LocalSoundRow:
+  - Added a "↔ swap" button on each row that shows only when **match mode is
+    on AND a DAW clip is selected AND that clip is not already this sound**.
+    Click ⇒ rewrites the corresponding `fitMedia(...)` line in place,
+    flashes ✓ swapped (green) or "not found" (red), then promotes the
+    selection's filekey to the new sound so chained swaps keep working.
+  - Added a **mini-waveform canvas** below each row. Decoded buffer fetched
+    lazily on first viewport intersection via `getDecodedBuffer()` (reuses
+    the same cache used by playback — no extra decode). One `requestAnimationFrame`
+    is used so the canvas has its final CSS width before painting.
