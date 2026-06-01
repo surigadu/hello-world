@@ -17,6 +17,8 @@ import * as WaveformCache from "../app/waveformcache"
 import { addUIClick } from "../cai/dialogue/student"
 import { clearDAWHoverLine, setDAWHoverLine, setDAWPlayingLines } from "../ide/Editor"
 import { selectPlayArrows, selectScriptMatchesDAW } from "../ide/ideState"
+import { getSampleMeta } from "../audio/sampleLibraryCache"
+import { getLocalSound } from "../audio/localSounds"
 import classNames from "classnames"
 
 export const callbacks = {
@@ -406,11 +408,36 @@ const Clip = ({ color, clip }: { color: daw.Color, clip: types.Clip }) => {
         }
     }, [clip, xScale, trackHeight])
 
+    // Build a rich tooltip — same metadata users see in the Added-sounds
+    // panel: BPM, Key, length-in-measures, source line, plus the EarSketch
+    // sync hint. Falls back gracefully when sample_library.json isn't loaded.
+    const meta = getSampleMeta(clip.filekey)
+    const localTempo = getLocalSound(clip.filekey)?.entity.tempo
+    const bpm = clip.tempo ?? meta?.bpm ?? localTempo
+    const lengthMeasures = clip.end - clip.start + 1
+    const durationSec = clip.audio
+        ? (clip.audio.duration / (clip.scale || 1))
+        : null
+    const tooltip = scriptMatchesDAW
+        ? [
+            `File: ${clip.filekey}`,
+            `Line: ${clip.sourceLine}`,
+            `Start: measure ${clip.measure}`,
+            `Length: ${Math.round(lengthMeasures * 100) / 100} measures`,
+            bpm ? `BPM: ${Math.round(bpm)}` : "",
+            meta?.key ? `Key: ${meta.key}` : "",
+            meta?.instrument && meta.instrument !== "Unknown" ? `Instrument: ${meta.instrument}` : "",
+            meta?.genre ? `Genre: ${meta.genre}` : "",
+            meta?.role && meta.role !== "Unknown" ? `Role: ${meta.role}` : "",
+            durationSec ? `Duration: ${durationSec.toFixed(2)}s` : "",
+        ].filter(Boolean).join("\n")
+        : t("daw.needsSync")
+
     return <div
         ref={element} className={`dawAudioClipContainer${clip.loopChild ? " loop" : ""} border`}
         style={{ background: color, width: width + "px", left: offset + "px", borderColor: `rgb(from ${color} calc(r - 70) calc(g - 70) calc(b - 70))` }}
         onMouseEnter={() => scriptMatchesDAW && setDAWHoverLine(color, clip.sourceLine)} onMouseLeave={clearDAWHoverLine}
-        title={scriptMatchesDAW ? `Line: ${clip.sourceLine}` : t("daw.needsSync")}
+        title={tooltip}
     >
         <div className="clipWrapper">
             <div style={{ width: width + "px" }} className="clipName prevent-selection">{clip.filekey}</div>

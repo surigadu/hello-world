@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, ChangeEvent, useState, createRef, useLayoutEffect } from "react"
+import React, { useRef, useEffect, ChangeEvent, useState, createRef, useLayoutEffect, useMemo } from "react"
 import { useAppDispatch as useDispatch, useAppSelector as useSelector } from "../hooks"
 import { useTranslation } from "react-i18next"
 
@@ -22,6 +22,7 @@ import { SearchBar } from "./Utils"
 import { CheckboxButton } from "../Utils"
 import { registerLocalSound, registerFileServerSound, removeLocalSound, getAllLocalSounds, toConstantName, FILE_SERVER, setLocalSoundTempo, getLocalSound } from "../audio/localSounds"
 import { cache as audioLibraryCache } from "../app/audiolibrary"
+import { useSampleLibrary } from "../audio/sampleLibraryCache"
 
 // TODO: Consider passing these down as React props or dispatching via Redux.
 export const callbacks = {
@@ -502,25 +503,39 @@ const LocalSoundRow = ({ name, fileName, blobUrl, onRemove, onPaste, onTempoChan
     const [editingBpm, setEditingBpm] = useState(false)
     const [bpmInput, setBpmInput] = useState("")
     const [durationSec, setDurationSec] = useState<number | null>(null)
+    const rowRef = useRef<HTMLDivElement>(null)
+    const metaLoadStarted = useRef(false)
 
     // Read current tempo from registry for display
     const currentTempo = getLocalSound(name)?.entity.tempo
 
-    // Lazily read audio duration via a lightweight metadata-only Audio element.
-    // No full decode — browsers fetch only the header for blob/file URLs.
+    // Lazy: only fetch audio metadata when the row scrolls into view. This
+    // avoids spawning hundreds of <audio> elements at mount time for large
+    // local libraries — the heaviest hit on initial render speed.
     useEffect(() => {
-        setDurationSec(null)
-        const a = new Audio()
-        a.preload = "metadata"
-        const onMeta = () => {
-            if (!isNaN(a.duration) && isFinite(a.duration)) setDurationSec(a.duration)
+        if (!rowRef.current) return
+        const startMetaLoad = () => {
+            if (metaLoadStarted.current) return
+            metaLoadStarted.current = true
+            const a = new Audio()
+            a.preload = "metadata"
+            a.addEventListener("loadedmetadata", () => {
+                if (!isNaN(a.duration) && isFinite(a.duration)) setDurationSec(a.duration)
+            }, { once: true })
+            a.src = blobUrl
         }
-        a.addEventListener("loadedmetadata", onMeta)
-        a.src = blobUrl
-        return () => {
-            a.removeEventListener("loadedmetadata", onMeta)
-            a.src = ""
+        if (typeof IntersectionObserver === "undefined") {
+            startMetaLoad()
+            return
         }
+        const obs = new IntersectionObserver(entries => {
+            if (entries.some(e => e.isIntersecting)) {
+                startMetaLoad()
+                obs.disconnect()
+            }
+        }, { rootMargin: "200px" })
+        obs.observe(rowRef.current)
+        return () => obs.disconnect()
     }, [blobUrl])
 
     const togglePreview = () => {
@@ -602,7 +617,7 @@ const LocalSoundRow = ({ name, fileName, blobUrl, onRemove, onPaste, onTempoChan
     ].filter(Boolean).join("\n")
 
     return (
-        <div className="flex flex-col">
+        <div ref={rowRef} className="flex flex-col">
             <div className="flex flex-row justify-start">
                 <div className="h-auto border-l-8 border-yellow-400" />
                 <div className={`flex grow truncate justify-between py-0.5 ${theme === "light" ? "bg-yellow-50 border-gray-300" : "bg-yellow-900/20 border-gray-700"} border`}>
@@ -875,13 +890,6 @@ interface SampleMeta {
     key: string | null
 }
 
-interface SampleLibrary {
-    samples: SampleMeta[]
-    structure: Record<string, Record<string, Record<string, string[]>>>
-    total: number
-    missing?: boolean
-}
-
 // Arrangement map roles in order
 const ARRANGEMENT_ROLES = [
     "Rhythm Section",
@@ -936,46 +944,45 @@ const DEFAULT_FILTERS: LocalFilters = {
     search: "", instruments: [], roles: [], genres: [], keys: [], bpmMin: "", bpmMax: "",
 }
 
-// Case-insensitive: does any selected instrument appear as a token/substring
-// in the sample's instrument metadata OR in the filename (fallback when library
-// has no entry for this sound)?
-function matchesInstrument(selected: string[], meta: SampleMeta | undefined, fileName: string, name: string): boolean {
-    if (selected.length === 0) return true
-    const hay = ((meta?.instrument || "") + " " + fileName + " " + name).toUpperCase()
-    return selected.some(inst => hay.includes(inst.toUpperCase()))
-}
-
 function applyLocalFilters(
     list: { name: string, fileName: string, blobUrl: string }[],
     filters: LocalFilters,
-    library: SampleLibrary | null
+    byName: Map<string, SampleMeta>
 ): { name: string, fileName: string, blobUrl: string }[] {
+    const searchLower = filters.search ? filters.search.toLowerCase() : ""
+    const hasInst = filters.instruments.length > 0
+    const instUpper = filters.instruments.map(i => i.toUpperCase())
+    const hasRoles = filters.roles.length > 0
+    const hasGenres = filters.genres.length > 0
+    const hasKeys = filters.keys.length > 0
+    const bpmMin = filters.bpmMin !== "" ? parseInt(filters.bpmMin) : null
+    const bpmMax = filters.bpmMax !== "" ? parseInt(filters.bpmMax) : null
+
     return list.filter(({ name, fileName }) => {
         // Search
-        if (filters.search) {
-            const q = filters.search.toLowerCase()
-            if (!name.toLowerCase().includes(q) && !fileName.toLowerCase().includes(q)) return false
+        if (searchLower) {
+            if (!name.toLowerCase().includes(searchLower) && !fileName.toLowerCase().includes(searchLower)) return false
         }
-        const meta = library?.samples.find(s => s.constant_name === name)
-        // Instrument filter — works even WITHOUT library (falls back to filename match)
-        if (!matchesInstrument(filters.instruments, meta, fileName, name)) return false
-        // Library-based filters (only if library is loaded)
-        if (filters.roles.length > 0) {
+        const meta = byName.get(name)
+        // Instrument filter — falls back to filename match when no library entry
+        if (hasInst) {
+            const hay = ((meta?.instrument || "") + " " + fileName + " " + name).toUpperCase()
+            if (!instUpper.some(u => hay.includes(u))) return false
+        }
+        if (hasRoles) {
             if (!meta || !filters.roles.includes(meta.role)) return false
         }
-        if (filters.genres.length > 0) {
+        if (hasGenres) {
             if (!meta || !filters.genres.includes(meta.genre)) return false
         }
-        if (filters.keys.length > 0) {
+        if (hasKeys) {
             if (!meta || !meta.key || !filters.keys.includes(meta.key)) return false
         }
-        if (filters.bpmMin !== "") {
-            const min = parseInt(filters.bpmMin)
-            if (!meta?.bpm || meta.bpm < min) return false
+        if (bpmMin !== null) {
+            if (!meta?.bpm || meta.bpm < bpmMin) return false
         }
-        if (filters.bpmMax !== "") {
-            const max = parseInt(filters.bpmMax)
-            if (!meta?.bpm || meta.bpm > max) return false
+        if (bpmMax !== null) {
+            if (!meta?.bpm || meta.bpm > bpmMax) return false
         }
         return true
     })
@@ -1098,10 +1105,11 @@ const GenreMultiSelect = ({ selected, onChange, theme }: {
 
 // ─── Local Filter UI ─────────────────────────────────────────────────────────
 
-const LocalFilterPanel = ({ filters, setFilters, library, theme }: {
+const LocalFilterPanel = ({ filters, setFilters, byName, libraryStatus, theme }: {
     filters: LocalFilters
     setFilters: React.Dispatch<React.SetStateAction<LocalFilters>>
-    library: SampleLibrary | null
+    byName: Map<string, SampleMeta>
+    libraryStatus: "idle" | "loading" | "ready" | "missing" | "error"
     theme: string
 }) => {
     const [activeTab, setActiveTab] = useState<"instrument" | "role" | "key" | "bpm">("instrument")
@@ -1116,10 +1124,15 @@ const LocalFilterPanel = ({ filters, setFilters, library, theme }: {
     const hasActive = filters.instruments.length > 0 || filters.roles.length > 0 || filters.genres.length > 0 ||
         filters.keys.length > 0 || filters.bpmMin !== "" || filters.bpmMax !== ""
 
-    // Derive available keys from loaded library
-    const availableKeys = library
-        ? [...new Set(library.samples.map(s => s.key).filter(Boolean) as string[])].sort()
-        : []
+    const libraryLoaded = libraryStatus === "ready"
+
+    // Derive available keys from the loaded library once (memoised on the Map ref)
+    const availableKeys = useMemo(() => {
+        if (!libraryLoaded) return []
+        const set = new Set<string>()
+        byName.forEach(s => { if (s.key) set.add(s.key) })
+        return Array.from(set).sort()
+    }, [byName, libraryLoaded])
 
     const chipCls = (active: boolean) =>
         `text-xs px-1.5 py-0.5 rounded-full border cursor-pointer select-none transition-colors ${
@@ -1216,7 +1229,7 @@ const LocalFilterPanel = ({ filters, setFilters, library, theme }: {
                             {role}
                         </button>
                     ))}
-                    {!library && (
+                    {!libraryLoaded && (
                         <div className="w-full text-xs text-gray-400 italic mt-1">
                             Run scan_samples.py to enable role filtering
                         </div>
@@ -1236,7 +1249,7 @@ const LocalFilterPanel = ({ filters, setFilters, library, theme }: {
                         ))
                         : (
                             <div className="text-xs text-gray-400 italic">
-                                {library ? "No key data found. Add key info to filenames (e.g. Am, F#maj, 4A)" : "Run scan_samples.py to enable key filtering"}
+                                {libraryLoaded ? "No key data found. Add key info to filenames (e.g. Am, F#maj, 4A)" : "Run scan_samples.py to enable key filtering"}
                             </div>
                         )
                     }
@@ -1260,7 +1273,7 @@ const LocalFilterPanel = ({ filters, setFilters, library, theme }: {
                         onChange={e => setFilters(f => ({ ...f, bpmMax: e.target.value }))}
                         className={`w-16 text-xs px-1 py-0.5 rounded border ${theme === "light" ? "bg-white border-gray-300" : "bg-gray-800 border-gray-600 text-white"}`}
                     />
-                    {!library && (
+                    {!libraryLoaded && (
                         <span className="text-xs text-gray-400 italic">
                             (uses detected BPM from filenames)
                         </span>
@@ -1280,8 +1293,21 @@ const LocalSoundsSection = () => {
     const [localSoundList, setLocalSoundList] = useState<{ name: string, fileName: string, blobUrl: string }[]>([])
     const [nameConflicts, setNameConflicts] = useState<string[]>([])
     const [registeredNames, setRegisteredNames] = useState<Set<string>>(new Set())
-    const [library, setLibrary] = useState<SampleLibrary | null>(null)
+    // Shared sample-library cache (loaded once per page, O(1) Map lookups)
+    const libState = useSampleLibrary()
+    const byName = libState.byName
     const [filters, setFilters] = useState<LocalFilters>(DEFAULT_FILTERS)
+    // Debounced search text — keeps the input snappy while preventing the
+    // filter routine from running on every keystroke.
+    const [debouncedSearch, setDebouncedSearch] = useState(filters.search)
+    useEffect(() => {
+        const id = setTimeout(() => setDebouncedSearch(filters.search), 150)
+        return () => clearTimeout(id)
+    }, [filters.search])
+    const effectiveFilters = useMemo(
+        () => ({ ...filters, search: debouncedSearch }),
+        [filters, debouncedSearch]
+    )
     const fileInputRef = useRef<HTMLInputElement>(null)
 
     const refreshList = () => {
@@ -1294,15 +1320,8 @@ const LocalSoundsSection = () => {
         setRegisteredNames(new Set(all.map(ls => ls.entity.name)))
     }
 
-    // Load sample_library.json from file server on mount
     useEffect(() => {
         refreshList()
-        fetch(`${FILE_SERVER}/library`)
-            .then(r => r.json())
-            .then((data: SampleLibrary) => {
-                if (!data.missing) setLibrary(data)
-            })
-            .catch(() => {}) // server not running or no library yet — filters still work via filename
     }, [])
 
     const handleTreeRegister = (_name: string) => { refreshList() }
@@ -1348,10 +1367,14 @@ const LocalSoundsSection = () => {
 
     const headerBg = theme === "light" ? "bg-yellow-100 border-yellow-300" : "bg-yellow-900/30 border-yellow-700"
 
-    // Apply filters to the added sounds list
-    const filteredList = applyLocalFilters(localSoundList, filters, library)
-    const hasFilters = filters.search || filters.roles.length > 0 || filters.genres.length > 0 ||
-        filters.keys.length > 0 || filters.bpmMin !== "" || filters.bpmMax !== ""
+    // Apply filters to the added sounds list — memoised so it only recomputes
+    // when the input list, the (debounced) filters, or the library change.
+    const filteredList = useMemo(
+        () => applyLocalFilters(localSoundList, effectiveFilters, byName),
+        [localSoundList, effectiveFilters, byName]
+    )
+    const hasFilters = !!filters.search || filters.instruments.length > 0 || filters.roles.length > 0 ||
+        filters.genres.length > 0 || filters.keys.length > 0 || filters.bpmMin !== "" || filters.bpmMax !== ""
 
     return (
         <div className={`${theme === "light" ? "border-yellow-200 bg-yellow-50" : "border-yellow-800 bg-yellow-900/10"}`}>
@@ -1407,15 +1430,18 @@ const LocalSoundsSection = () => {
                     <LocalFilterPanel
                         filters={filters}
                         setFilters={setFilters}
-                        library={library}
+                        byName={byName}
+                        libraryStatus={libState.status}
                         theme={theme}
                     />
 
                     {/* Library status hint */}
-                    {!library && (
+                    {libState.status !== "ready" && (
                         <div className={`px-2 py-0.5 text-xs ${theme === "light" ? "bg-yellow-50 text-yellow-700" : "bg-yellow-900/10 text-yellow-400"} border-b border-yellow-200 dark:border-yellow-800`}>
                             <i className="icon icon-info2 mr-1" />
-                            Run <code className="font-mono">scan_samples.py</code> for Role/Genre/Key filtering
+                            {libState.status === "loading"
+                                ? <>Loading <code className="font-mono">sample_library.json</code>…</>
+                                : <>Run <code className="font-mono">scan_samples.py</code> for richer filtering / hover info</>}
                         </div>
                     )}
 
@@ -1453,7 +1479,7 @@ const LocalSoundsSection = () => {
                                         onTempoChange={() => refreshList()}
                                         tabsOpen={tabsOpen}
                                         theme={theme}
-                                        meta={library?.samples.find(s => s.constant_name === name)}
+                                        meta={byName.get(name)}
                                     />
                                 ))}
                             </div>

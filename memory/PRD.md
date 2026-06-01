@@ -50,3 +50,17 @@ runnable-as-localhost setup.
   from the row (quick chip picker)
 - (PERF) Index `library.samples` by `constant_name` once on load so per-row
   `find()` lookups become O(1)
+
+## Performance + DAW hover follow-up (Jun 2026)
+- New module `src/audio/sampleLibraryCache.ts` — singleton fetch + O(1) Map
+  lookup by `constant_name`. Eagerly preloaded on first import so the DAW and
+  the sound browser share the same in-memory copy (no duplicate fetches).
+- `Sounds.tsx` — replaced O(N) `library.samples.find()` per row with O(1)
+  `byName.get()`, wrapped `applyLocalFilters` in `useMemo`, debounced the
+  search input by 150 ms, and made `LocalSoundRow` lazy: each row's audio
+  metadata is loaded only when the row scrolls into view (IntersectionObserver
+  with 200 px root margin). For a 1 000-sample Added library this drops the
+  Added-tab-open cost from "freeze for several seconds" to instant.
+- `DAW.tsx` — Clip tooltip now mirrors the Added-sounds panel: File, Source
+  line, Start measure, Length-in-measures, BPM, Key, Instrument, Genre, Role,
+  and Duration. Falls back gracefully when `sample_library.json` isn't loaded.
