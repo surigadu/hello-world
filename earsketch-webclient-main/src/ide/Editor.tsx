@@ -17,6 +17,7 @@ import { gutter, GutterMarker, keymap, ViewUpdate, Decoration, WidgetType } from
 import { oneDark } from "@codemirror/theme-one-dark"
 import { lintGutter, setDiagnostics } from "@codemirror/lint"
 import { setSoundNames, setPreview, previewPlugin, setAppLocale } from "./EditorWidgets"
+import { getAllLocalSoundNames, subscribeLocalSounds } from "../audio/localSounds"
 
 import { API_DOC, ANALYSIS_NAMES, EFFECT_NAMES_DISPLAY } from "../api/api"
 import * as appState from "../app/appState"
@@ -666,9 +667,17 @@ export const Editor = ({ importScript }: { importScript: (s: Script) => void }) 
     }, [previewValue, previewNodes])
 
     const soundNames = useSelector(sounds.selectAllNames)
+    // Track local-sound names too so every local constant in the script gets
+    // the same in-editor preview play button as standard EarSketch sounds.
+    const [localSoundNames, setLocalSoundNames] = useState<string[]>(getAllLocalSoundNames())
     useEffect(() => {
-        view.dispatch({ effects: setSoundNames.of(soundNames) })
-    }, [soundNames])
+        return subscribeLocalSounds(() => setLocalSoundNames(getAllLocalSoundNames()))
+    }, [])
+    useEffect(() => {
+        // Merge & dedupe — standard names come first so locals override on conflict
+        const merged = Array.from(new Set([...soundNames, ...localSoundNames]))
+        view.dispatch({ effects: setSoundNames.of(merged) })
+    }, [soundNames, localSoundNames])
 
     return <div className="flex grow h-full max-h-full overflow-y-hidden">
         <div id="editor" className="code-container" style={{ fontSize }}>

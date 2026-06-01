@@ -6,6 +6,8 @@ import store from "../reducers"
 import { ENGLISH_LOCALE, Locale } from "../locales/AvailableLocales"
 import i18n from "i18next"
 import { Preview } from "../browser/soundsState"
+import { getSampleMeta } from "../audio/sampleLibraryCache"
+import { getLocalSound } from "../audio/localSounds"
 import _ from "lodash"
 
 type PreviewState = { preview: Preview | null, playing: boolean }
@@ -34,6 +36,28 @@ class PreviewWidget extends WidgetType {
             loading: '<i class="animate-spin es-spinner" />',
             stopped: '<i class="icon icon-play4" />',
         }[this.state]
+        // Hover tooltip — mirror the LOCAL FILES panel + DAW clip info so the
+        // editor surfaces BPM, Key and Length without round-tripping to the
+        // sidebar.
+        if (this.preview.kind === "sound") {
+            const name = this.preview.name
+            const meta = getSampleMeta(name)
+            const local = getLocalSound(name)
+            const bpm = local?.entity.tempo ?? meta?.bpm
+            const lines = [
+                `Sound: ${name}`,
+                bpm ? `BPM: ${Math.round(bpm)}` : "",
+                meta?.key ? `Key: ${meta.key}` : "",
+                meta?.instrument && meta.instrument !== "Unknown" ? `Instrument: ${meta.instrument}` : "",
+                meta?.genre ? `Genre: ${meta.genre}` : "",
+                meta?.role && meta.role !== "Unknown" ? `Role: ${meta.role}` : "",
+                local ? `Local file: ${(local.entity as any).file_key}` : "",
+                this.state === "playing" ? "Click to stop" : "Click to preview",
+            ].filter(Boolean).join("\n")
+            previewButton.title = lines
+        } else {
+            previewButton.title = this.state === "playing" ? "Click to stop" : "Click to preview beat"
+        }
         previewButton.onclick = () => {
             store.dispatch(soundsThunks.togglePreview(this.preview))
         }

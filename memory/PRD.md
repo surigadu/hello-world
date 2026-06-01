@@ -64,3 +64,18 @@ runnable-as-localhost setup.
 - `DAW.tsx` — Clip tooltip now mirrors the Added-sounds panel: File, Source
   line, Start measure, Length-in-measures, BPM, Key, Instrument, Genre, Role,
   and Duration. Falls back gracefully when `sample_library.json` isn't loaded.
+
+## Editor preview + hover info (Jun 2026)
+- `localSounds.ts` — added `subscribeLocalSounds()` pub/sub + `getAllLocalSoundNames()`;
+  `registerLocalSound` / `registerFileServerSound` / `removeLocalSound` now fire change
+  notifications so listeners stay in sync without polling.
+- `Editor.tsx` — merges local sound names into the editor's `setSoundNames`
+  effect (subscribed to the localSounds pub/sub), so every local constant in
+  the script now renders the same in-line ▶ play button as standard sounds.
+  Clicking it routes through the existing `togglePreview` thunk →
+  `audioLibrary.getSound()` which already short-circuits to the in-memory
+  AudioBuffer for local sounds (instant playback, no SSD round-trip).
+- `EditorWidgets.ts` — `PreviewWidget` now sets a rich `title` tooltip on the
+  preview button mirroring the LOCAL FILES panel + DAW clip tooltip: Sound
+  name, BPM, Key, Instrument, Genre, Role, Local-file path, plus play/stop
+  hint. Beat strings keep a simpler tooltip.

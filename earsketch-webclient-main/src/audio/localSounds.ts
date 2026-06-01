@@ -153,6 +153,7 @@ export function registerLocalSound(file: File): string {
 
     // Registration is instant — buffer stays null until getDecodedBuffer() is called.
     registry.set(name, { entity, blobUrl, file, buffer: null, bufferPromise: null })
+    notifyLocalSoundsChanged()
     return name
 }
 
@@ -212,6 +213,7 @@ export function removeLocalSound(name: string): void {
     if (entry) {
         URL.revokeObjectURL(entry.blobUrl)
         registry.delete(name)
+        notifyLocalSoundsChanged()
     }
 }
 
@@ -229,6 +231,28 @@ export function isLocalSound(name: string): boolean {
 export function getAllLocalSounds(): LocalSound[] {
     return Array.from(registry.values())
 }
+
+// ─── Local-sound change listeners ─────────────────────────────────────────────
+// Lightweight pub/sub used by the code editor (and anything else) to keep its
+// list of preview-able sound names in sync with the local-sounds registry.
+
+const changeListeners = new Set<() => void>()
+function notifyLocalSoundsChanged() {
+    changeListeners.forEach(fn => {
+        try { fn() } catch { /* listener errors should not break callers */ }
+    })
+}
+
+export function subscribeLocalSounds(fn: () => void): () => void {
+    changeListeners.add(fn)
+    return () => { changeListeners.delete(fn) }
+}
+
+// Returns all currently-registered local sound NAMES.
+export function getAllLocalSoundNames(): string[] {
+    return Array.from(registry.keys())
+}
+
 
 // ─── Memory management ───────────────────────────────────────────────────────
 
@@ -318,5 +342,6 @@ export function registerFileServerSound(filePath: string): string {
 
     // File-server sounds have no File object; buffer decoded on first getDecodedBuffer() call.
     registry.set(name, { entity, blobUrl: url, file: null as any, buffer: null, bufferPromise: null })
+    notifyLocalSoundsChanged()
     return name
 }
