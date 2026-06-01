@@ -19,6 +19,7 @@ import { clearDAWHoverLine, setDAWHoverLine, setDAWPlayingLines } from "../ide/E
 import { selectPlayArrows, selectScriptMatchesDAW } from "../ide/ideState"
 import { getSampleMeta } from "../audio/sampleLibraryCache"
 import { getLocalSound } from "../audio/localSounds"
+import { setSelectedClip, useSelectedClip } from "./clipSelection"
 import classNames from "classnames"
 
 export const callbacks = {
@@ -395,6 +396,7 @@ const Clip = ({ color, clip }: { color: daw.Color, clip: types.Clip }) => {
     const xScale = useSelector(daw.selectXScale)
     const trackHeight = useSelector(daw.selectTrackHeight)
     const scriptMatchesDAW = useSelector(selectScriptMatchesDAW)
+    const selectedClip = useSelectedClip()
     const { t } = useTranslation()
     // Minimum width prevents clips from vanishing on zoom out.d
     const width = Math.max(xScale(clip.end - clip.start + 1), 2)
@@ -408,9 +410,7 @@ const Clip = ({ color, clip }: { color: daw.Color, clip: types.Clip }) => {
         }
     }, [clip, xScale, trackHeight])
 
-    // Build a rich tooltip — same metadata users see in the Added-sounds
-    // panel: BPM, Key, length-in-measures, source line, plus the EarSketch
-    // sync hint. Falls back gracefully when sample_library.json isn't loaded.
+    // Metadata for rich tooltip and selection
     const meta = getSampleMeta(clip.filekey)
     const localTempo = getLocalSound(clip.filekey)?.entity.tempo
     const bpm = clip.tempo ?? meta?.bpm ?? localTempo
@@ -430,13 +430,33 @@ const Clip = ({ color, clip }: { color: daw.Color, clip: types.Clip }) => {
             meta?.genre ? `Genre: ${meta.genre}` : "",
             meta?.role && meta.role !== "Unknown" ? `Role: ${meta.role}` : "",
             durationSec ? `Duration: ${durationSec.toFixed(2)}s` : "",
+            "",
+            "Click to highlight compatible sounds in the LOCAL FILES panel",
         ].filter(Boolean).join("\n")
         : t("daw.needsSync")
 
+    const isSelected = !!selectedClip
+        && selectedClip.filekey === clip.filekey
+        && selectedClip.sourceLine === clip.sourceLine
+        && selectedClip.measure === clip.measure
+
+    const handleClick = (e: React.MouseEvent) => {
+        e.stopPropagation()
+        setSelectedClip({
+            filekey: clip.filekey,
+            bpm: bpm ?? null,
+            key: meta?.key ?? null,
+            sourceLine: clip.sourceLine ?? null,
+            measure: clip.measure ?? null,
+            lengthMeasures,
+        })
+    }
+
     return <div
-        ref={element} className={`dawAudioClipContainer${clip.loopChild ? " loop" : ""} border`}
-        style={{ background: color, width: width + "px", left: offset + "px", borderColor: `rgb(from ${color} calc(r - 70) calc(g - 70) calc(b - 70))` }}
+        ref={element} className={`dawAudioClipContainer${clip.loopChild ? " loop" : ""} border${isSelected ? " es-clip-selected" : ""}`}
+        style={{ background: color, width: width + "px", left: offset + "px", borderColor: isSelected ? "#fde047" : `rgb(from ${color} calc(r - 70) calc(g - 70) calc(b - 70))`, boxShadow: isSelected ? "0 0 0 2px #fde047, 0 0 12px rgba(253,224,71,0.45)" : undefined }}
         onMouseEnter={() => scriptMatchesDAW && setDAWHoverLine(color, clip.sourceLine)} onMouseLeave={clearDAWHoverLine}
+        onClick={handleClick}
         title={tooltip}
     >
         <div className="clipWrapper">

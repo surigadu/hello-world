@@ -23,6 +23,7 @@ import { CheckboxButton } from "../Utils"
 import { registerLocalSound, registerFileServerSound, removeLocalSound, getAllLocalSounds, toConstantName, FILE_SERVER, setLocalSoundTempo, getLocalSound } from "../audio/localSounds"
 import { cache as audioLibraryCache } from "../app/audiolibrary"
 import { useSampleLibrary } from "../audio/sampleLibraryCache"
+import { useSelectedClip, setSelectedClip, type SelectedClipInfo } from "../daw/clipSelection"
 
 // TODO: Consider passing these down as React props or dispatching via Redux.
 export const callbacks = {
@@ -938,16 +939,20 @@ interface LocalFilters {
     keys: string[]
     bpmMin: string
     bpmMax: string
+    matchSelectedClip: boolean   // when true, also require key+BPM match with the DAW-selected clip
+    bpmTolerance: number         // ± BPM window for "compatible" matching (default 5)
 }
 
 const DEFAULT_FILTERS: LocalFilters = {
     search: "", instruments: [], roles: [], genres: [], keys: [], bpmMin: "", bpmMax: "",
+    matchSelectedClip: false, bpmTolerance: 5,
 }
 
 function applyLocalFilters(
     list: { name: string, fileName: string, blobUrl: string }[],
     filters: LocalFilters,
-    byName: Map<string, SampleMeta>
+    byName: Map<string, SampleMeta>,
+    selectedClip: SelectedClipInfo | null = null
 ): { name: string, fileName: string, blobUrl: string }[] {
     const searchLower = filters.search ? filters.search.toLowerCase() : ""
     const hasInst = filters.instruments.length > 0
@@ -958,13 +963,19 @@ function applyLocalFilters(
     const bpmMin = filters.bpmMin !== "" ? parseInt(filters.bpmMin) : null
     const bpmMax = filters.bpmMax !== "" ? parseInt(filters.bpmMax) : null
 
+    // Compatibility filter — only active when both the toggle is on AND a
+    // clip is currently selected. Requires either Key match (when both clip
+    // and sample have key data) and/or BPM within the tolerance window.
+    const compatActive = filters.matchSelectedClip && !!selectedClip
+    const compatKey = compatActive ? selectedClip!.key : null
+    const compatBpm = compatActive ? selectedClip!.bpm : null
+    const tol = filters.bpmTolerance
+
     return list.filter(({ name, fileName }) => {
-        // Search
         if (searchLower) {
             if (!name.toLowerCase().includes(searchLower) && !fileName.toLowerCase().includes(searchLower)) return false
         }
         const meta = byName.get(name)
-        // Instrument filter — falls back to filename match when no library entry
         if (hasInst) {
             const hay = ((meta?.instrument || "") + " " + fileName + " " + name).toUpperCase()
             if (!instUpper.some(u => hay.includes(u))) return false
@@ -983,6 +994,16 @@ function applyLocalFilters(
         }
         if (bpmMax !== null) {
             if (!meta?.bpm || meta.bpm > bpmMax) return false
+        }
+        if (compatActive) {
+            // Key match: if both have a key, require equality; if either
+            // lacks one, fall through and only enforce BPM.
+            if (compatKey && meta?.key && compatKey !== meta.key) return false
+            // BPM match: if clip has a BPM and we know the sample's BPM,
+            // enforce the tolerance window.
+            if (compatBpm && meta?.bpm) {
+                if (Math.abs(meta.bpm - compatBpm) > tol) return false
+            }
         }
         return true
     })
@@ -1105,12 +1126,13 @@ const GenreMultiSelect = ({ selected, onChange, theme }: {
 
 // ─── Local Filter UI ─────────────────────────────────────────────────────────
 
-const LocalFilterPanel = ({ filters, setFilters, byName, libraryStatus, theme }: {
+const LocalFilterPanel = ({ filters, setFilters, byName, libraryStatus, theme, selectedClip }: {
     filters: LocalFilters
     setFilters: React.Dispatch<React.SetStateAction<LocalFilters>>
     byName: Map<string, SampleMeta>
     libraryStatus: "idle" | "loading" | "ready" | "missing" | "error"
     theme: string
+    selectedClip: SelectedClipInfo | null
 }) => {
     const [activeTab, setActiveTab] = useState<"instrument" | "role" | "key" | "bpm">("instrument")
 
@@ -1152,6 +1174,52 @@ const LocalFilterPanel = ({ filters, setFilters, byName, libraryStatus, theme }:
 
     return (
         <div className={`border-b ${theme === "light" ? "border-yellow-200" : "border-yellow-800"}`}>
+            {/* Selected-clip compatibility bar */}
+            {selectedClip && (
+                <div className={`px-2 py-1.5 border-b ${theme === "light" ? "bg-yellow-100 border-yellow-300" : "bg-yellow-900/30 border-yellow-700"}`}>
+                    <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                            <i className="icon icon-target2 text-yellow-700 dark:text-yellow-400 shrink-0" />
+                            <div className="min-w-0">
+                                <div className={`text-xs font-semibold truncate ${theme === "light" ? "text-yellow-900" : "text-yellow-200"}`}>
+                                    {selectedClip.filekey}
+                                </div>
+                                <div className={`text-[10px] ${theme === "light" ? "text-yellow-700" : "text-yellow-400"}`}>
+                                    {selectedClip.bpm ? `${Math.round(selectedClip.bpm)} BPM` : "no BPM"}
+                                    {selectedClip.key ? ` · Key ${selectedClip.key}` : ""}
+                                    {selectedClip.sourceLine ? ` · line ${selectedClip.sourceLine}` : ""}
+                                </div>
+                            </div>
+                        </div>
+                        <button
+                            className="text-xs text-red-500 hover:text-red-700 px-1 shrink-0"
+                            onClick={() => setSelectedClip(null)}
+                            title="Clear selected clip"
+                        >✕</button>
+                    </div>
+                    <label className={`flex items-center gap-2 mt-1.5 text-xs cursor-pointer ${theme === "light" ? "text-yellow-900" : "text-yellow-200"}`}>
+                        <input
+                            type="checkbox"
+                            checked={filters.matchSelectedClip}
+                            onChange={e => setFilters(f => ({ ...f, matchSelectedClip: e.target.checked }))}
+                            className="accent-yellow-600"
+                        />
+                        <span>Match compatible sounds</span>
+                        <span className="text-[10px] text-gray-500">(same key, ±</span>
+                        <input
+                            type="number"
+                            min={0}
+                            max={30}
+                            value={filters.bpmTolerance}
+                            onChange={e => setFilters(f => ({ ...f, bpmTolerance: Math.max(0, parseInt(e.target.value) || 0) }))}
+                            className={`w-10 text-[10px] px-1 py-0 rounded border ${theme === "light" ? "bg-white border-gray-300" : "bg-gray-800 border-gray-600 text-white"}`}
+                            onClick={e => e.stopPropagation()}
+                        />
+                        <span className="text-[10px] text-gray-500">BPM)</span>
+                    </label>
+                </div>
+            )}
+
             {/* Search */}
             <div className="px-2 py-1">
                 <input
@@ -1296,6 +1364,8 @@ const LocalSoundsSection = () => {
     // Shared sample-library cache (loaded once per page, O(1) Map lookups)
     const libState = useSampleLibrary()
     const byName = libState.byName
+    // Current DAW-selected clip — drives the "Match selected clip" filter
+    const selectedClip = useSelectedClip()
     const [filters, setFilters] = useState<LocalFilters>(DEFAULT_FILTERS)
     // Debounced search text — keeps the input snappy while preventing the
     // filter routine from running on every keystroke.
@@ -1368,10 +1438,11 @@ const LocalSoundsSection = () => {
     const headerBg = theme === "light" ? "bg-yellow-100 border-yellow-300" : "bg-yellow-900/30 border-yellow-700"
 
     // Apply filters to the added sounds list — memoised so it only recomputes
-    // when the input list, the (debounced) filters, or the library change.
+    // when the input list, the (debounced) filters, the library, or the
+    // currently-selected DAW clip change.
     const filteredList = useMemo(
-        () => applyLocalFilters(localSoundList, effectiveFilters, byName),
-        [localSoundList, effectiveFilters, byName]
+        () => applyLocalFilters(localSoundList, effectiveFilters, byName, selectedClip),
+        [localSoundList, effectiveFilters, byName, selectedClip]
     )
     const hasFilters = !!filters.search || filters.instruments.length > 0 || filters.roles.length > 0 ||
         filters.genres.length > 0 || filters.keys.length > 0 || filters.bpmMin !== "" || filters.bpmMax !== ""
@@ -1433,6 +1504,7 @@ const LocalSoundsSection = () => {
                         byName={byName}
                         libraryStatus={libState.status}
                         theme={theme}
+                        selectedClip={selectedClip}
                     />
 
                     {/* Library status hint */}

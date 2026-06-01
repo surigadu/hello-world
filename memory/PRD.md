@@ -79,3 +79,28 @@ runnable-as-localhost setup.
   preview button mirroring the LOCAL FILES panel + DAW clip tooltip: Sound
   name, BPM, Key, Instrument, Genre, Role, Local-file path, plus play/stop
   hint. Beat strings keep a simpler tooltip.
+
+## Rich hover-card + "Match selected clip" (Jun 2026)
+- New `src/audio/waveformMini.ts` — tiny zero-dep canvas painter that draws a
+  min/max envelope from any AudioBuffer.
+- New `src/daw/clipSelection.ts` — singleton + `useSelectedClip()` hook; the
+  DAW writes, the LOCAL FILES panel reads.
+- `EditorWidgets.ts` — replaced the native `title` tooltip with a rich,
+  styled hover card (rendered once, reused across every ▶ widget). Shows
+  name, BPM, Key, Instrument, Genre, Role, source, and a live mini-waveform
+  decoded from the in-memory buffer (local) or audiolibrary (standard).
+  Stays open while the cursor is over the card itself.
+- `DAW.tsx` — clicking a clip selects it (`setSelectedClip(...)`), drawing a
+  yellow ring + glow. Clicking the same clip again clears the selection.
+- `Sounds.tsx` — Added new `LocalFilters.matchSelectedClip` + `bpmTolerance`
+  fields. `LocalFilterPanel` renders a "selected clip" bar at the top of the
+  Added view when a clip is selected: shows file/BPM/key/line + a "Match
+  compatible sounds" toggle and editable ± BPM window (default 5). When
+  enabled, the filter additionally enforces key equality (when both sides
+  have key data) and BPM within tolerance.
+- `applyLocalFilters` signature extended with `selectedClip` arg; memoised
+  list now depends on it so the panel re-narrows the moment a clip is
+  selected/cleared.
+- Workspace recovery note: the skulpt vendor blobs
+  (`lib/skulpt/dist/skulpt.min.js` and `skulpt-stdlib.js`) are
+  .gitignore'd; restored from jsdelivr CDN after the accidental delete.
